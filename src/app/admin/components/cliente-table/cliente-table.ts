@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
-import { ClientesInterface } from '../../pages/clientes/clientes';
 import { EdadPipe } from '../../../pipes/edad-pipe';
+import { Cliente } from '../../../models/cliente';
 
 @Component({
   imports: [EdadPipe],
@@ -9,5 +9,5 @@ import { EdadPipe } from '../../../pipes/edad-pipe';
   templateUrl: './cliente-table.html',
 })
 export class ClienteTable {
-  usuarioDB = input.required<ClientesInterface>();
+  usuarioDB = input.required<Cliente>();
 }

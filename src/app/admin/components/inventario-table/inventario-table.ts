@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
-import { JuegosInicialesInterface } from '../../pages/inventario/inventario';
 import { CurrencyPipe } from '@angular/common';
+import { Juego } from '../../../models/juego';
 
 @Component({
   imports: [CurrencyPipe],
@@ -9,5 +9,5 @@ import { CurrencyPipe } from '@angular/common';
   templateUrl: './inventario-table.html',
 })
 export class InventarioTable {
-  juego = input.required<JuegosInicialesInterface>();
+  juego = input.required<Juego>();
 }

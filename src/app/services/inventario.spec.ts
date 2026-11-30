@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { Inventario } from './inventario';
+import { InventarioService as Inventario } from './inventario.service';
 
 describe('Inventario', () => {
   let service: Inventario;
