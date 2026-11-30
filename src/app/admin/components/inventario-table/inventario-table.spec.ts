@@ -12,6 +12,7 @@ describe('InventarioTable', () => {
 
     fixture = TestBed.createComponent(InventarioTable);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('juego', { id: 1, nombre: 'UNO', categoria: 'cartas', precio: 6000, stock: 30, imagen: '/cartas2.png' });
     await fixture.whenStable();
   });
 

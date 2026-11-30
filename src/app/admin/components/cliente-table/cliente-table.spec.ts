@@ -12,6 +12,7 @@ describe('ClienteTable', () => {
 
     fixture = TestBed.createComponent(ClienteTable);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('usuarioDB', { id: 1, nombre: 'Alex', apellido: 'Rojas', fechaNacimiento: '2005-03-14', usuario: 'jugador123', correo: 'jugador123@gmail.com' });
     await fixture.whenStable();
   });
 

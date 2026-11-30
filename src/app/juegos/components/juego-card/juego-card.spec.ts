@@ -12,6 +12,7 @@ describe('JuegoCard', () => {
 
     fixture = TestBed.createComponent(JuegoCard);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('juego', { id: 1, titulo: 'UNO', descripcion: 'Clásico', valor: 6000, descuento: 0, img: '/cartas2.png' });
     await fixture.whenStable();
   });
 

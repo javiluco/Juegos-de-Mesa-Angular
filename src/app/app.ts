@@ -16,5 +16,5 @@ import { Footer } from './juegos/components/footer/footer';
 })
 export class App {
   /** @description Título de la aplicación. */
-  protected readonly title = signal('juegos-de-mesa');
+  protected readonly title = signal('juegos-de-mesa-angular');
 }
