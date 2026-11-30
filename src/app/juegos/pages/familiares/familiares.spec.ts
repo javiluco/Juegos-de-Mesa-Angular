@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Familiares } from './familiares';
+import  Familiares  from './familiares';
 
 describe('Familiares', () => {
   let component: Familiares;

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RecuperarContrasena } from './recuperar-contrasena';
+import  RecuperarContrasena  from './recuperar-contrasena';
 
 describe('RecuperarContrasena', () => {
   let component: RecuperarContrasena;

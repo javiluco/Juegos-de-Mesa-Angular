@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Party } from './party';
+import  Party  from './party';
 
 describe('Party', () => {
   let component: Party;
