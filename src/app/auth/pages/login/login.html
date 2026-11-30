@@ -12,8 +12,9 @@
                             juegos.</h6>
                         <form class="" id="formulario-login" novalidate [formGroup]="formLogin" (ngSubmit)="onSave()">
                             <div class="mb-3">
-                                <label for="inputEmail" class="form-label" >Email</label>
-                                <input type="email" class="form-control" id="inputEmail" aria-describedby="emailHelp" formControlName="inputEmail">
+                                <label for="inputEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="inputEmail" aria-describedby="emailHelp"
+                                    formControlName="inputEmail">
                                 @if (campoInvalido('inputEmail')) {
                                 <div class="form-text text-danger">{{ errorDelCampo('inputEmail') }}</div>
                                 }
@@ -28,6 +29,11 @@
                             </div>
 
                             <button type="submit" class="btn btn-primary mb-3 w-100">Ingresar</button>
+                            @if (errorLogin()) {
+                            <div class="alert alert-danger py-2 small" role="alert">
+                                {{ errorLogin() }}
+                            </div>
+                            }
 
                         </form>
                         <div class="text-center">

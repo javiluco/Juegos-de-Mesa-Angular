@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../../services/auth-service.service';
 
 @Component({
   imports: [RouterLink, ReactiveFormsModule],
@@ -13,6 +14,10 @@ export default class Login {
   emailPattern = '^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$';
 
   fb = inject(FormBuilder);
+  private auth = inject(AuthService);
+  private router = inject(Router);
+
+  errorLogin = signal<string | null>(null);
 
   formLogin: FormGroup = this.fb.group({
     inputEmail: ['', [Validators.required, Validators.pattern(this.emailPattern)]],
@@ -51,15 +56,23 @@ export default class Login {
   }
 
   onSave() {
+    this.errorLogin.set(null);
+
     if (this.formLogin.invalid) {
       this.formLogin.markAllAsTouched();
       return;
     }
 
-    console.log(this.formLogin.value);
+    const { inputEmail, inputPassword } = this.formLogin.value;
+    const loginExitoso = this.auth.login(inputEmail, inputPassword);
 
+    if (!loginExitoso) {
+      this.errorLogin.set('Correo o contraseña incorrectos.');
+      return;
+    }
+
+    const rol = this.auth.sesion()?.rol;
     this.formLogin.reset();
+    this.router.navigate([rol === 'admin' ? '/inventario' : '/perfil']);
   }
-
-
 }
