@@ -10,19 +10,21 @@
                         <h5 class="card-title auth-title">¡Bienvenido de vuelta!</h5>
                         <h6 class="card-subtitle mb-2 text-body-secondary">Inicia sesión para seguir explorando
                             juegos.</h6>
-                        <form class="" id="formulario-login" novalidate>
+                        <form class="" id="formulario-login" novalidate [formGroup]="formLogin" (ngSubmit)="onSave()">
                             <div class="mb-3">
-                                <label for="inputEmail" class="form-label">Email</label>
-                                <input type="email" class="form-control" id="inputEmail" aria-describedby="emailHelp">
-                                <div class="invalid-feedback error-vacio">Este campo es obligatorio.</div>
-                                <div class="invalid-feedback error-formato">Por favor poner un correo válido.</div>
+                                <label for="inputEmail" class="form-label" >Email</label>
+                                <input type="email" class="form-control" id="inputEmail" aria-describedby="emailHelp" formControlName="inputEmail">
+                                @if (campoInvalido('inputEmail')) {
+                                <div class="form-text text-danger">{{ errorDelCampo('inputEmail') }}</div>
+                                }
                             </div>
                             <div class="mb-3">
                                 <label for="inputPassword" class="form-label">Contraseña</label>
-                                <input type="password" class="form-control" id="inputPassword">
-                                <div class="invalid-feedback error-vacio">Este campo es obligatorio.</div>
-                                <div class="invalid-feedback error-formato">Debe tener entre 6 y 18 caracteres, 1
-                                    mayúscula y 1 número.</div>
+                                <input type="password" class="form-control" id="inputPassword"
+                                    formControlName="inputPassword">
+                                @if (campoInvalido('inputPassword')) {
+                                <div class="form-text text-danger">{{ errorDelCampo('inputPassword') }}</div>
+                                }
                             </div>
 
                             <button type="submit" class="btn btn-primary mb-3 w-100">Ingresar</button>
