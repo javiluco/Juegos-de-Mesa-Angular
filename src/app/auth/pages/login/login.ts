@@ -3,6 +3,12 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth-service.service';
 
+/**
+ * @description
+ * Página de inicio de sesión. Valida el formulario (email y contraseña),
+ * autentica con  AuthService y redirige según el rol:
+ * `admin` a `/inventario` y `user` a `/perfil`.
+ */
 @Component({
   imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-login',
@@ -11,23 +17,43 @@ import { AuthService } from '../../../services/auth-service.service';
 })
 export default class Login {
 
+  /** @description Expresión regular que debe cumplir el email. */
   emailPattern = '^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$';
 
+  /** @description Constructor de formularios reactivos. */
   fb = inject(FormBuilder);
+  /** @description Servicio de autenticación. */
   private auth = inject(AuthService);
+  /** @description Router para redirigir después del login. */
   private router = inject(Router);
 
+  /** @description Mensaje de error cuando las credenciales son incorrectas (`null` si no hay error). */
   errorLogin = signal<string | null>(null);
 
+  /**
+ * @description
+ * Formulario de login:
+ * - `inputEmail`: obligatorio y con formato de email.
+ * - `inputPassword`: obligatoria, entre 6 y 18 caracteres.
+ */
   formLogin: FormGroup = this.fb.group({
     inputEmail: ['', [Validators.required, Validators.pattern(this.emailPattern)]],
     inputPassword: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(18)]],
   })
 
+  /**
+   * @description Indica si un campo tiene errores y ya fue tocado por el usuario.
+   * @param fieldName Nombre del control del formulario (ej: `inputEmail`).
+   * @returns `true` si se debe mostrar el error del campo.
+   */
   campoInvalido(fieldName: string): boolean | null {
     return (this.formLogin.controls[fieldName].errors && this.formLogin.controls[fieldName].touched);
   }
-
+  /**
+   * @description Obtiene el mensaje de error a mostrar para un campo.
+   * @param fieldName Nombre del control del formulario.
+   * @returns El mensaje del primer error encontrado, o `null` si el campo es válido.
+   */
   errorDelCampo(fieldName: string): string | null {
     if (!this.formLogin.controls[fieldName]) return null;
 
@@ -55,6 +81,12 @@ export default class Login {
     return null;
   }
 
+  /**
+ * @description
+ * Envía el formulario. Si es inválido marca todos los campos como tocados;
+ * si las credenciales son incorrectas muestra `errorLogin`; si son correctas
+ * limpia el formulario y redirige según el rol.
+ */
   onSave() {
     this.errorLogin.set(null);
 

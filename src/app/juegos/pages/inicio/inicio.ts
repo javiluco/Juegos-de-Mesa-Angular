@@ -37,6 +37,9 @@ const infoCategorias =[
   },
 ]
 
+/**
+ * @description Página de inicio: muestra las categorías de juegos disponibles.
+ */
 @Component({
   imports: [ CatagoloCard],
   selector: 'app-inicio',
@@ -44,6 +47,6 @@ const infoCategorias =[
   templateUrl: './inicio.html',
 })
 export class Inicio {
+  /** @description Categorías a mostrar. */
   categorias = infoCategorias;
-
 }

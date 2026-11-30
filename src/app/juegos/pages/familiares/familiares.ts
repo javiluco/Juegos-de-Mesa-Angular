@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { JuegoCard, JuegoDescriptionCard } from '../../components/juego-card/juego-card';
 
+/** Juegos de la categoría Familiares. */
 const infoJuegosFamiliares:JuegoDescriptionCard[] =[
   {
     "id": 4,
@@ -32,6 +33,9 @@ const infoJuegosFamiliares:JuegoDescriptionCard[] =[
   },
 ];
 
+/**
+ * @description Página de la categoría Familiares
+ */
 @Component({
   imports: [RouterLink, JuegoCard],
   selector: 'app-familiares',
@@ -40,5 +44,6 @@ const infoJuegosFamiliares:JuegoDescriptionCard[] =[
 })
 export default class Familiares {
 
+   /** @description Juegos a mostrar. */
   juesgosFamiliares = infoJuegosFamiliares;
 }

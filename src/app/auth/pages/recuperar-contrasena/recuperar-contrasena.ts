@@ -3,6 +3,11 @@ import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
+/**
+ * @description
+ * Página para recuperar la contraseña. Valida el email ingresado
+ * antes de enviar la solicitud.
+ */
 @Component({
   imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-recuperar-contrasena',
@@ -10,19 +15,27 @@ import { RouterLink } from '@angular/router';
   templateUrl: './recuperar-contrasena.html',
 })
 export default class RecuperarContrasena {
-  
+  /** @description Expresión regular que debe cumplir el email. */
   emailPattern = '^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$';
-
+  /** @description Constructor de formularios reactivos. */
   fb = inject(FormBuilder);
-
+  /** @description Formulario con el email (obligatorio y con formato válido). */
   formRecuperarPassword: FormGroup = this.fb.group({
     inputEmail: ['', [Validators.required, Validators.pattern(this.emailPattern)]],
   })
-
-   campoInvalido(fieldName: string): boolean | null {
+  /**
+   * @description Indica si un campo tiene errores y ya fue tocado por el usuario.
+   * @param fieldName Nombre del control del formulario.
+   * @returns `true` si se debe mostrar el error del campo.
+   */
+  campoInvalido(fieldName: string): boolean | null {
     return (this.formRecuperarPassword.controls[fieldName].errors && this.formRecuperarPassword.controls[fieldName].touched);
   }
-
+  /**
+   * @description Obtiene el mensaje de error a mostrar para un campo.
+   * @param fieldName Nombre del control del formulario.
+   * @returns El mensaje del primer error encontrado, o `null` si el campo es válido.
+   */
   errorDelCampo(fieldName: string): string | null {
     if (!this.formRecuperarPassword.controls[fieldName]) return null;
 
@@ -44,7 +57,11 @@ export default class RecuperarContrasena {
     return null;
   }
 
-
+  /**
+   * @description
+   * Envía el formulario. Si es inválido marca los campos como tocados;
+   * si es válido muestra los datos en consola y limpia el formulario.
+   */
   onSave() {
     if (this.formRecuperarPassword.invalid) {
       this.formRecuperarPassword.markAllAsTouched();

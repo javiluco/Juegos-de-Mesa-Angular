@@ -1,6 +1,7 @@
 import { Cliente } from "../models/cliente";
 import { Juego } from "../models/juego";
 
+/** Juegos iniciales del inventario. */
 export const JUEGOS_INVENTARIO: Juego[] = [
     { id: 1, nombre: 'Dominio de los Elementos', categoria: 'estrategia', precio: 20000, stock: 8, imagen: '/estrategia/dominio.png' },
     { id: 2, nombre: 'Caza Bombas', categoria: 'estrategia', precio: 45000, stock: 3, imagen: '/estrategia/caza.png' },
@@ -16,6 +17,7 @@ export const JUEGOS_INVENTARIO: Juego[] = [
     { id: 12, nombre: 'Mal Trago', categoria: 'party', precio: 12000, stock: 10, imagen: '/party/mal-trago.png' }
 ];
 
+/** Clientes iniciales registrados en la tienda. */
 export const CLIENTES: Cliente[] = [
     { id: 1, nombre: 'Alex', apellido: 'Rojas', fechaNacimiento: '2005-03-14', usuario: 'jugador123', correo: 'jugador123@gmail.com', direccion: 'Av. Pedro Aguirre Cerda 4521, Cerrillos' },
     { id: 2, nombre: 'Matías', apellido: 'González', fechaNacimiento: '1998-11-02', usuario: 'matias.gonzalez', correo: 'matias.gonzalez@hotmail.com', direccion: 'Los Olmos 1280, Maipú' },

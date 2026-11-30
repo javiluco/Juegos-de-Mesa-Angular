@@ -2,6 +2,9 @@ import { Component, afterNextRender, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../services/auth-service.service';
 
+/**
+ * @description Opción del menú de navegación.
+ */
 interface NavOption {
   label: string;
   route?: string;
@@ -9,6 +12,11 @@ interface NavOption {
   accion?: 'logout' | 'ninguna';
 }
 
+/**
+ * @description
+ * Barra de navegación. Muestra solo las opciones que corresponden
+ * al tipo de usuario: invitado, usuario logeado o administrador.
+ */
 @Component({
   imports: [RouterLink, RouterLinkActive],
   selector: 'app-nav',
@@ -16,9 +24,12 @@ interface NavOption {
   templateUrl: './nav.html',
 })
 export class Nav {
+  /** @description Servicio de autenticación (entrega la sesión activa). */
   private auth = inject(AuthService);
+  /** @description Router para navegar al cerrar sesión. */
   private router = inject(Router);
 
+  /** @description Todas las opciones posibles del menú, con el rol que puede verlas. */
   allNavOptions: NavOption[] = [
     { label: 'Estrategia', route: '/estrategia', rol: 'todos' },
     { label: 'Familiares', route: '/familiares', rol: 'todos' },
@@ -33,6 +44,10 @@ export class Nav {
     { label: 'Cerrar Sesión', route: '/inicio', rol: 'user', accion: 'logout' },
   ]
 
+  /**
+ * @description
+ * Opciones visibles según la sesión actual. 
+ */
   navOptions = computed(() => {
     const sesionActual = this.auth.sesion();
 
@@ -51,6 +66,10 @@ export class Nav {
     });
   });
 
+  /**
+ * @description Ejecuta la acción asociada a una opción del menú.
+ * @param accion Acción a ejecutar; con `logout` se cierra la sesión y se vuelve a `/inicio`.
+ */
   ejecutarAccion(accion?: string) {
     if (accion === 'logout') {
       localStorage.removeItem('sesionActiva');

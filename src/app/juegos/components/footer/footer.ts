@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
 
+/**
+ * @description Pie de página de la aplicación.
+ */
 @Component({
   imports: [],
   selector: 'app-footer',

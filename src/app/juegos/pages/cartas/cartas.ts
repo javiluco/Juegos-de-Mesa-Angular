@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { JuegoCard, JuegoDescriptionCard } from '../../components/juego-card/juego-card';
 
+/** Juegos de la categoría Cartas. */
 const infoJuegosCartas:JuegoDescriptionCard[] =[
   {
     "id": 7,
@@ -32,6 +33,9 @@ const infoJuegosCartas:JuegoDescriptionCard[] =[
   }
 ];
 
+/**
+ * @description Página de la categoría Cartas
+ */
 @Component({
   imports: [RouterLink, JuegoCard],
   selector: 'app-cartas',

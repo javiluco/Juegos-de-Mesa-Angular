@@ -1,6 +1,11 @@
 import { Routes } from '@angular/router';
 import { Inicio } from './juegos/pages/inicio/inicio';
 
+/**
+ * Rutas de la aplicación. Agrupa las páginas de juegos, autenticación
+ * y administración. Las páginas (excepto Inicio) se cargan de forma diferida
+ * con `loadComponent`. Cualquier ruta desconocida redirige a `/inicio`.
+ */
 export const routes: Routes = [
    {
       path: 'inicio',

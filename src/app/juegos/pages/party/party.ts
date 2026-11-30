@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { JuegoCard, JuegoDescriptionCard } from '../../components/juego-card/juego-card';
 
+/** Juegos de la categoría Juegos Party. */
 const infoJuegosParty:JuegoDescriptionCard[] =[
   {
     "id": 10,
@@ -32,6 +33,9 @@ const infoJuegosParty:JuegoDescriptionCard[] =[
   }
 ];
 
+/**
+ * @description Página de la categoría Juegos Party
+ */
 @Component({
   imports: [RouterLink, JuegoCard],
   selector: 'app-party',

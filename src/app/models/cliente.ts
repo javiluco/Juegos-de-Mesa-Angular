@@ -1,3 +1,7 @@
+/**
+ * @description
+ * Cliente registrado en la tienda.
+ */
 export interface Cliente {
   id: number;
   nombre: string;
