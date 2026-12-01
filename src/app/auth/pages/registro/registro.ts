@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
  * email, contraseña y que ambas contraseñas coincidan.
  */
 @Component({
-  imports: [RouterLink, JsonPipe, ReactiveFormsModule],
+  imports: [RouterLink,ReactiveFormsModule],
   selector: 'app-registro',
   styleUrl: './registro.css',
   templateUrl: './registro.html',

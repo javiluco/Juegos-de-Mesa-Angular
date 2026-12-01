@@ -102,38 +102,3 @@
         </div>
     </div>
 </div>
-
-<div class="row">
-    <div class="col">
-
-        <span>Valid</span>
-        <pre>{{ formRegistro.valid | json }}</pre>
-
-        <span>Pristine</span>
-        <pre>{{ formRegistro.pristine | json }}</pre>
-
-        <span>Touched</span>
-        <pre>{{ formRegistro.touched | json }}</pre>
-
-        <span>error de form</span>
-        <pre>{{ formRegistro.errors | json }}</pre>
-
-        <span>Value</span>
-        <pre>{{ formRegistro.value | json }}</pre>
-
-        <span>Errores email</span>
-        <pre>{{ formRegistro.controls["inputEmail"].errors| json }}</pre>
-
-        <span>Errores password</span>
-        <pre>{{ formRegistro.controls["inputPassword1"].errors| json }}</pre>
-
-        <span>Errores password2</span>
-        <pre>{{ formRegistro.controls["inputPassword2"].errors| json }}</pre>
-
-        <span>email</span>
-        <pre>{{ formRegistro.controls["inputEmail"].value | json }}</pre>
-
-        <span>Producto</span>
-        <pre>{{ formRegistro.controls["inputName"].errors | json }}</pre>
-    </div>
-</div>

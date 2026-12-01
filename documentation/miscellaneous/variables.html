@@ -1,0 +1,1055 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>juegos-de-mesa-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">juegos-de-mesa-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content miscellaneous-variables">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Miscellaneous</li>
+  <li class="breadcrumb-item">Variables</li>
+</ol>
+
+<section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#angularApp" title="src/server.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>angularApp</b>&nbsp;&nbsp;&nbsp;(src/.../server.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#app" title="src/server.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>app</b>&nbsp;&nbsp;&nbsp;(src/.../server.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#appConfig" title="src/app/app.config.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>appConfig</b>&nbsp;&nbsp;&nbsp;(src/.../app.config.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#bootstrap" title="src/main.server.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>bootstrap</b>&nbsp;&nbsp;&nbsp;(src/.../main.server.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#browserDistFolder" title="src/server.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>browserDistFolder</b>&nbsp;&nbsp;&nbsp;(src/.../server.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#CLIENTES" title="src/app/data/datos-iniciales.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>CLIENTES</b>&nbsp;&nbsp;&nbsp;(src/.../datos-iniciales.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#config" title="src/app/app.config.server.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>config</b>&nbsp;&nbsp;&nbsp;(src/.../app.config.server.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#infoCategorias" title="src/app/juegos/pages/inicio/inicio.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>infoCategorias</b>&nbsp;&nbsp;&nbsp;(src/.../inicio.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#infoJuegosCartas" title="src/app/juegos/pages/cartas/cartas.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>infoJuegosCartas</b>&nbsp;&nbsp;&nbsp;(src/.../cartas.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#infoJuegosEstrategia" title="src/app/juegos/pages/estrategia/estrategia.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>infoJuegosEstrategia</b>&nbsp;&nbsp;&nbsp;(src/.../estrategia.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#infoJuegosFamiliares" title="src/app/juegos/pages/familiares/familiares.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>infoJuegosFamiliares</b>&nbsp;&nbsp;&nbsp;(src/.../familiares.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#infoJuegosParty" title="src/app/juegos/pages/party/party.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>infoJuegosParty</b>&nbsp;&nbsp;&nbsp;(src/.../party.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#JUEGOS_INVENTARIO" title="src/app/data/datos-iniciales.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>JUEGOS_INVENTARIO</b>&nbsp;&nbsp;&nbsp;(src/.../datos-iniciales.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#reqHandler" title="src/server.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>reqHandler</b>&nbsp;&nbsp;&nbsp;(src/.../server.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#routes" title="src/app/app.routes.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>routes</b>&nbsp;&nbsp;&nbsp;(src/.../app.routes.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#serverConfig" title="src/app/app.config.server.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>serverConfig</b>&nbsp;&nbsp;&nbsp;(src/.../app.config.server.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#serverRoutes" title="src/app/app.routes.server.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>serverRoutes</b>&nbsp;&nbsp;&nbsp;(src/.../app.routes.server.ts)</span></a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <h3>src/server.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="angularApp"></a>
+                    <span class="name">
+                        <span ><b>angularApp</b></span>
+                        <a href="#angularApp"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new AngularNodeAppEngine()</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="app"></a>
+                    <span class="name">
+                        <span ><b>app</b></span>
+                        <a href="#app"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>express()</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="browserDistFolder"></a>
+                    <span class="name">
+                        <span ><b>browserDistFolder</b></span>
+                        <a href="#browserDistFolder"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>join(import.meta.dirname, &#x27;../browser&#x27;)</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reqHandler"></a>
+                    <span class="name">
+                        <span ><b>reqHandler</b></span>
+                        <a href="#reqHandler"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>createNodeRequestHandler(app)</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Request handler used by the Angular CLI (for dev-server and during build) or Firebase Cloud Functions.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/app.config.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="appConfig"></a>
+                    <span class="name">
+                        <span ><b>appConfig</b></span>
+                        <a href="#appConfig"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../components/App.html" target="_self" >ApplicationConfig</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  providers: [
+    { provide: LOCALE_ID, useValue: &#x27;es-CL&#x27; },
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes), provideClientHydration()
+  ]
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Configuración global de la aplicación: idioma <code>es-CL</code> (formato de moneda
+y fechas), router con las rutas de la app e hidratación del cliente (SSR).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/main.server.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bootstrap"></a>
+                    <span class="name">
+                        <span ><b>bootstrap</b></span>
+                        <a href="#bootstrap"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(context: BootstrapContext) &#x3D;&gt;
+    bootstrapApplication(App, config, context)</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/data/datos-iniciales.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="CLIENTES"></a>
+                    <span class="name">
+                        <span ><b>CLIENTES</b></span>
+                        <a href="#CLIENTES"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Cliente.html" target="_self" >Cliente[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    { id: 1, nombre: &#x27;Alex&#x27;, apellido: &#x27;Rojas&#x27;, fechaNacimiento: &#x27;2005-03-14&#x27;, usuario: &#x27;jugador123&#x27;, correo: &#x27;jugador123@gmail.com&#x27;, direccion: &#x27;Av. Pedro Aguirre Cerda 4521, Cerrillos&#x27; },
+    { id: 2, nombre: &#x27;Matías&#x27;, apellido: &#x27;González&#x27;, fechaNacimiento: &#x27;1998-11-02&#x27;, usuario: &#x27;matias.gonzalez&#x27;, correo: &#x27;matias.gonzalez@hotmail.com&#x27;, direccion: &#x27;Los Olmos 1280, Maipú&#x27; },
+    { id: 3, nombre: &#x27;Valentina&#x27;, apellido: &#x27;Muñoz&#x27;, fechaNacimiento: &#x27;2010-07-25&#x27;, usuario: &#x27;vale.munoz&#x27;, correo: &#x27;valentina.munoz@outlook.com&#x27;, direccion: &#x27;Av. Providencia 2345, Providencia&#x27; },
+    { id: 4, nombre: &#x27;Sebastián&#x27;, apellido: &#x27;Rojas&#x27;, fechaNacimiento: &#x27;1989-12-09&#x27;, usuario: &#x27;seba.rojas&#x27;, correo: &#x27;sebastian.rojas@gmail.com&#x27;, direccion: &#x27;Calle Santa Rosa 987, Santiago Centro&#x27; },
+    { id: 5, nombre: &#x27;Francisca&#x27;, apellido: &#x27;Díaz&#x27;, fechaNacimiento: &#x27;2002-05-30&#x27;, usuario: &#x27;fran.diaz&#x27;, correo: &#x27;francisca.diaz@yahoo.com&#x27;, direccion: &#x27;Pasaje Los Aromos 342, La Florida&#x27; },
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Clientes iniciales registrados en la tienda.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="JUEGOS_INVENTARIO"></a>
+                    <span class="name">
+                        <span ><b>JUEGOS_INVENTARIO</b></span>
+                        <a href="#JUEGOS_INVENTARIO"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Juego.html" target="_self" >Juego[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    { id: 1, nombre: &#x27;Dominio de los Elementos&#x27;, categoria: &#x27;estrategia&#x27;, precio: 20000, stock: 8, imagen: &#x27;/estrategia/dominio.png&#x27; },
+    { id: 2, nombre: &#x27;Caza Bombas&#x27;, categoria: &#x27;estrategia&#x27;, precio: 45000, stock: 3, imagen: &#x27;/estrategia/caza.png&#x27; },
+    { id: 3, nombre: &#x27;Criaturas De Las Sombras&#x27;, categoria: &#x27;estrategia&#x27;, precio: 35000, stock: 0, imagen: &#x27;/estrategia/criaturas.png&#x27; },
+    { id: 4, nombre: &#x27;Smart 10 - Familiar&#x27;, categoria: &#x27;familiares&#x27;, precio: 20000, stock: 12, imagen: &#x27;/familiar/smart.png&#x27; },
+    { id: 5, nombre: &#x27;Got Five&#x27;, categoria: &#x27;familiares&#x27;, precio: 30000, stock: 6, imagen: &#x27;/familiar/Got Five.png&#x27; },
+    { id: 6, nombre: &#x27;What Do You Meme? Edición Familiar&#x27;, categoria: &#x27;familiares&#x27;, precio: 10000, stock: 15, imagen: &#x27;/familiar/meme.png&#x27; },
+    { id: 7, nombre: &#x27;UNO Clásico&#x27;, categoria: &#x27;cartas&#x27;, precio: 6000, stock: 30, imagen: &#x27;/cartas2.png&#x27; },
+    { id: 8, nombre: &#x27;Flip 7&#x27;, categoria: &#x27;cartas&#x27;, precio: 17000, stock: 4, imagen: &#x27;/cartas/flip7.png&#x27; },
+    { id: 9, nombre: &#x27;Pokemon TCG - Enhanced 2-Pack Blister Q4 2026&#x27;, categoria: &#x27;cartas&#x27;, precio: 15000, stock: 20, imagen: &#x27;/cartas/pokemon.png&#x27; },
+    { id: 10, nombre: &#x27;La Feria De Las Pulgas De Titirilquen&#x27;, categoria: &#x27;party&#x27;, precio: 20000, stock: 7, imagen: &#x27;/party/feria.png&#x27; },
+    { id: 11, nombre: &#x27;Telestrations&#x27;, categoria: &#x27;party&#x27;, precio: 30000, stock: 2, imagen: &#x27;/party2.png&#x27; },
+    { id: 12, nombre: &#x27;Mal Trago&#x27;, categoria: &#x27;party&#x27;, precio: 12000, stock: 10, imagen: &#x27;/party/mal-trago.png&#x27; }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Juegos iniciales del inventario.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/app.config.server.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="config"></a>
+                    <span class="name">
+                        <span ><b>config</b></span>
+                        <a href="#config"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>mergeApplicationConfig(appConfig, serverConfig)</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="serverConfig"></a>
+                    <span class="name">
+                        <span ><b>serverConfig</b></span>
+                        <a href="#serverConfig"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../components/App.html" target="_self" >ApplicationConfig</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  providers: [
+    provideServerRendering(withRoutes(serverRoutes))
+  ]
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/juegos/pages/inicio/inicio.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="infoCategorias"></a>
+                    <span class="name">
+                        <span ><b>infoCategorias</b></span>
+                        <a href="#infoCategorias"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  {
+    &quot;categoria&quot;:&quot;Estrategia&quot;,
+    &quot;descripcion&quot;: &quot;Planifica, negocia y conquista. Ponte a prueba con estos juegos.&quot;,
+    &quot;descuento&quot;: 25,
+    &quot;route&quot;: &quot;/estrategia&quot;,
+    &quot;img&quot;: &quot;/estrategia.jpeg&quot;,
+    &quot;tema&quot;: &quot;estrategia&quot;
+  },
+  {
+    &quot;categoria&quot;:&quot;Familiares&quot;,
+    &quot;descripcion&quot;: &quot;Para jugar con toda la Familia. Apta para todas las edades.&quot;,
+    &quot;descuento&quot;: 0,
+    &quot;route&quot;: &quot;/familiares&quot;,
+    &quot;img&quot;: &quot;/familiares2.png&quot;,
+    &quot;tema&quot;: &quot;familiares&quot;
+  },
+  {
+    &quot;categoria&quot;:&quot;Cartas&quot;,
+    &quot;descripcion&quot;: &quot;Partidas rápidas en cualquier mesa. Gran variedad de juegos.&quot;,
+    &quot;descuento&quot;: 0,
+    &quot;route&quot;: &quot;/cartas&quot;,
+    &quot;img&quot;: &quot;/cartas2.png&quot;,
+    &quot;tema&quot;: &quot;cartas&quot;
+  },
+  {
+    &quot;categoria&quot;:&quot;Juegos Party&quot;,
+    &quot;descripcion&quot;: &quot;Risas y entretencion para grupos grandes.&quot;,
+    &quot;descuento&quot;: 0,
+    &quot;route&quot;: &quot;/juegos-party&quot;,
+    &quot;img&quot;: &quot;/party2.png&quot;,
+    &quot;tema&quot;: &quot;party&quot;
+  },
+]</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/juegos/pages/cartas/cartas.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="infoJuegosCartas"></a>
+                    <span class="name">
+                        <span ><b>infoJuegosCartas</b></span>
+                        <a href="#infoJuegosCartas"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>JuegoDescriptionCard[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  {
+    &quot;id&quot;: 7,
+    &quot;titulo&quot;:&quot;UNO Clásico&quot;,
+    &quot;descripcion&quot;: &quot;UNO es el juego clásico de mesa en donde los jugadores toman turnos para hacer pares con la carta que se muestra en la parte superior de la baraja siendo estas del mismo color o número. En este juego también encontrarás cartas como saltar, reversa, toma 2, comodín, y toma 4. Pero debes estar muy atento porque cuando te vaya quedando una sola carta debes gritar ¡UNO!. Con UNO pasarás interminables horas de diversión y entretención junto a tus amigos y familiares.&quot;,
+    &quot;valor&quot;: 6000,
+    &quot;descuento&quot;: 0,
+    &quot;img&quot;: &quot;/cartas2.png&quot;,
+    &quot;tema&quot;: &quot;cartas theme-danger&quot;
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;titulo&quot;:&quot;Flip 7&quot;,
+    &quot;descripcion&quot;: &quot;Da vuelta cartas una por una, sin repetir el mismo número dos veces. ¿Suena fácil? ¡Piénsalo de nuevo! No es una baraja cualquiera… En Flip 7 solo hay una carta de 1, dos cartas de 2, tres cartas de 3, etc., además de un montón de cartas especiales que pueden darte puntos extra, darte una segunda oportunidad o congelarte a ti o a tus oponentes en seco. ¿Eres del tipo de jugador que prefiere jugar seguro y asegurar puntos antes de arriesgarse a perderlo todo, o te atreves a jugártela para conseguir los puntos de bonificación volteando siete seguidas?&quot;,
+    &quot;valor&quot;: 17000,
+    &quot;descuento&quot;: 0,
+    &quot;img&quot;: &quot;/cartas/flip7.png&quot;,
+    &quot;tema&quot;: &quot;cartas theme-danger&quot;
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;titulo&quot;:&quot;Pokemon TCG - Enhanced 2-Pack Blister Q4 2026&quot;,
+    &quot;descripcion&quot;: &quot;En una partida de Pokémon Trading Card Game, los jugadores asumen el papel de un entrenador Pokémon durante un combate de forma análoga a los videojuegos. Para poder jugar, cada jugador debe tener una baraja de 60 cartas que habrá preparado previamente. La composición de las barajas es libre. Los jugadores se colocarán uno frente a otro, distribuyendo el espacio de juego de manera que cada jugador posea la mitad del tablero, Cada jugador tendrá frente a él cinco espacios diferenciados&quot;,
+    &quot;valor&quot;: 15000,
+    &quot;descuento&quot;: 0,
+    &quot;img&quot;: &quot;/cartas/pokemon.png&quot;,
+    &quot;tema&quot;: &quot;cartas theme-danger&quot;
+  }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Juegos de la categoría Cartas.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/juegos/pages/estrategia/estrategia.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="infoJuegosEstrategia"></a>
+                    <span class="name">
+                        <span ><b>infoJuegosEstrategia</b></span>
+                        <a href="#infoJuegosEstrategia"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  {
+    &quot;id&quot;: 1,
+    &quot;titulo&quot;: &quot;Dominio de los Elementos&quot;,
+    &quot;descripcion&quot;: &quot;Canaliza la magia del bosque y enfréntate a los Sabios rivales en este juego estratégico de creación de mazos de los creadores de Here to Slay y Criaturas de las Sombras. Invoca a los Guerreros elementales de las facciones del Guijarro, la Gota, la Rama y la Hoja y enzárzate en combate para demostrar tu destreza. En el curso de la batalla subirás de nivel y accederás a habilidades nuevas y extraordinarias, y también a los poderosos Campeones elementales. Cuando todo haya terminado, ¿te habrás hecho con la victoria?&quot;,
+    &quot;valor&quot;: 20000,
+    &quot;descuento&quot;: 25,
+    &quot;img&quot;: &quot;/estrategia/dominio.png&quot;,
+    &quot;tema&quot;: &quot;estrategia theme-accent&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;titulo&quot;: &quot;Caza Bombas&quot;,
+    &quot;descripcion&quot;: &quot;Hay una bomba llena de cables y la cuenta atrás ha empezado. ¿A quién van a llamar? A vosotros… ¡Los Caza Bombas! Sois un equipo de artificieros con los nervios de acero. Turno a turno, trataréis de descubrir qué cables tienen los demás para cortarlos de forma segura. Contáis con las mejores herramientas, que os facilitarán el trabajo, pero cada vez las misiones serán más difíciles…&quot;,
+    &quot;valor&quot;: 45000,
+    &quot;descuento&quot;: 0,
+    &quot;img&quot;: &quot;/estrategia/caza.png&quot;,
+    &quot;tema&quot;: &quot;estrategia theme-accent&quot;
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;titulo&quot;: &quot;Criaturas De Las Sombras&quot;,
+    &quot;descripcion&quot;: &quot;Explora un oscuro y encantado mundo y enfréntate a tus oponentes en este juego de mesa de estrategia por turnos para 2 a 4 jugadores. Durante el juego, recolectarás recursos, aprenderás nuevos hechizos, invocarás a un compañero y, si tienes suerte, evolucionarás a tu Forma Sombra. Todo en una sola misión para convertirte en el mejor Shadow Caster. ¡El último jugador en mantenerse en pie tras esta batalla supernatural gana la partida!&quot;,
+    &quot;valor&quot;: 35000,
+    &quot;descuento&quot;: 0,
+    &quot;img&quot;: &quot;/estrategia/criaturas.png&quot;,
+    &quot;tema&quot;: &quot;estrategia theme-accent&quot;
+  },
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Juegos de la categoría Estrategia.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/juegos/pages/familiares/familiares.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="infoJuegosFamiliares"></a>
+                    <span class="name">
+                        <span ><b>infoJuegosFamiliares</b></span>
+                        <a href="#infoJuegosFamiliares"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>JuegoDescriptionCard[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  {
+    &quot;id&quot;: 4,
+    &quot;titulo&quot;:&quot;Smart 10 - Familiar&quot;,
+    &quot;descripcion&quot;: &quot;La agilidad de Smart 10 ahora también adaptada a los miembros más jóvenes para que las partidas sean para toda la familia. Smart10 es un juego de preguntas donde los jugadores no deberán esperar demasiado su turno. Las preguntas ofrecen 10 posibles respuestas y todos los jugadores tendrán la oportunidad de contestar en cada una de las preguntas.&quot;,
+    &quot;valor&quot;: 20000,
+    &quot;descuento&quot;: 5,
+    &quot;img&quot;: &quot;/familiar/smart.png&quot;,
+    &quot;tema&quot;: &quot;familiares theme-primary&quot;
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;titulo&quot;:&quot;Got Five&quot;,
+    &quot;descripcion&quot;: &quot;¡Descifra los números ocultos antes que los demás! En Got Five!, cada jugador deberá resolver un rompecabezas lógico utilizando deducción, observación y pistas compartidas para descubrir los cinco números secretos escondidos en su soporte. El desafío está en que puedes ver las fichas de todos los demás… excepto las tuyas.&quot;,
+    &quot;valor&quot;: 30000,
+    &quot;descuento&quot;: 0,
+    &quot;img&quot;: &quot;/familiar/Got Five.png&quot;,
+    &quot;tema&quot;: &quot;familiares theme-primary&quot;
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;titulo&quot;:&quot;What Do You Meme? Edición Familiar&quot;,
+    &quot;descripcion&quot;: &quot;¡Tu juego de memes favorito ahora para toda la familia! Compite por crear el meme más divertido combinando cartas de Oración con la carta de Foto que esté en juego. Contenido: 300 cartas de Oración 65 cartas de Foto 1 Caballete&quot;,
+    &quot;valor&quot;: 10000,
+    &quot;descuento&quot;: 0,
+    &quot;img&quot;: &quot;/familiar/meme.png&quot;,
+    &quot;tema&quot;: &quot;familiares theme-primary&quot;
+  },
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Juegos de la categoría Familiares.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/juegos/pages/party/party.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="infoJuegosParty"></a>
+                    <span class="name">
+                        <span ><b>infoJuegosParty</b></span>
+                        <a href="#infoJuegosParty"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>JuegoDescriptionCard[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  {
+    &quot;id&quot;: 10,
+    &quot;titulo&quot;:&quot;La Feria De Las Pulgas De Titirilquen&quot;,
+    &quot;descripcion&quot;: &quot;El pueblo de Titirilquén está emocionado: ha comenzado la feria de las pulgas de la ciudad. En distintos puestos se ofrecen las chucherías más llamativas. Para ganar deberás ser lo muy velóz. Debes juntar todas las chucherías de un tipo antes que el resto. ¡Descubre esta frenética reimplementación del clásico Pit, un juego sin turnos y con muchos gritos!&quot;,
+    &quot;valor&quot;: 20000,
+    &quot;descuento&quot;: 25,
+    &quot;img&quot;: &quot;/party/feria.png&quot;,
+    &quot;tema&quot;: &quot;party theme-warning&quot;
+  },
+  {
+    &quot;id&quot;: 11,
+    &quot;titulo&quot;:&quot;Telestrations&quot;,
+    &quot;descripcion&quot;: &quot;¡El juego para fiestas de dibujar, pasar y adivinar donde reirás a carcajadas! Dibuja lo que ves y luego adivina lo que viste. Todos los jugadores simultáneamente dibujan, pasan, adivinan y ríen para revelar resultados hilarantes e impredecibles. Contenido: - Más de 1700 palabras - 8 rotuladores - 8 borradores - 8 cuadernos de dibujo reutilizables - Reloj de arena de 60 segundos - Reglamento - 1 dado&quot;,
+    &quot;valor&quot;: 30000,
+    &quot;descuento&quot;: 0,
+    &quot;img&quot;: &quot;/party2.png&quot;,
+    &quot;tema&quot;: &quot;party theme-warning&quot;
+  },
+  {
+    &quot;id&quot;: 12,
+    &quot;titulo&quot;:&quot;Mal Trago&quot;,
+    &quot;descripcion&quot;: &quot;Mal Trago es un party-goblin para grupos de 4 a 10 goblins, recomendado para goblins a partir de 8 años y con una duración aproximada de 15-20 minutos. En Mal Trago encontraremos pociones, conjuros, antídotos, goblins y sobretodo ¡¡MUCHAS RISAS!! ¿He dicho ya que hay goblins?&quot;,
+    &quot;valor&quot;: 12000,
+    &quot;descuento&quot;: 0,
+    &quot;img&quot;: &quot;/party/mal-trago.png&quot;,
+    &quot;tema&quot;: &quot;party theme-warning&quot;
+  }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Juegos de la categoría Juegos Party.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/app.routes.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routes"></a>
+                    <span class="name">
+                        <span ><b>routes</b></span>
+                        <a href="#routes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/router/Routes" target="_blank" >Routes</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+   {
+      path: &#x27;inicio&#x27;,
+      component: Inicio
+   },
+   {
+      path: &#x27;estrategia&#x27;,
+      loadComponent: () &#x3D;&gt; &quot;import(&#x27;./juegos/pages/estrategia/estrategia&#x27;)&quot;
+   },
+   {
+      path: &#x27;familiares&#x27;,
+      loadComponent: () &#x3D;&gt; &quot;import(&#x27;./juegos/pages/familiares/familiares&#x27;)&quot;
+   },
+   {
+      path: &#x27;cartas&#x27;,
+      loadComponent: () &#x3D;&gt; &quot;import(&#x27;./juegos/pages/cartas/cartas&#x27;)&quot;
+   },
+   {
+      path: &#x27;juegos-party&#x27;,
+      loadComponent: () &#x3D;&gt; &quot;import(&#x27;./juegos/pages/party/party&#x27;)&quot;
+   },
+   {
+      path: &#x27;carrito&#x27;,
+      loadComponent: () &#x3D;&gt; &quot;import(&#x27;./juegos/pages/carrito/carrito&#x27;)&quot;
+   },
+   {
+      path: &#x27;perfil&#x27;,
+      loadComponent: () &#x3D;&gt; &quot;import(&#x27;./juegos/pages/perfil/perfil&#x27;)&quot;
+   },
+   // AUTH
+   {
+      path: &#x27;registro&#x27;,
+      loadComponent: () &#x3D;&gt; &quot;import(&#x27;./auth/pages/registro/registro&#x27;)&quot;
+   },
+   {
+      path: &#x27;login&#x27;,
+      loadComponent: () &#x3D;&gt; &quot;import(&#x27;./auth/pages/login/login&#x27;)&quot;
+   },
+   {
+      path: &#x27;recuperar-password&#x27;,
+      loadComponent: () &#x3D;&gt; &quot;import(&#x27;./auth/pages/recuperar-contrasena/recuperar-contrasena&#x27;)&quot;
+   },
+   //ADMIN
+   {
+      path: &#x27;inventario&#x27;,
+      loadComponent: () &#x3D;&gt; &quot;import(&#x27;./admin/pages/inventario/inventario&#x27;)&quot;
+   },
+   {
+      path: &#x27;clientes&#x27;,
+      loadComponent: () &#x3D;&gt; &quot;import(&#x27;./admin/pages/clientes/clientes&#x27;)&quot;
+   },
+   { path: &#x27;&#x27;, redirectTo: &#x27;inicio&#x27;, pathMatch: &#x27;full&#x27; },
+   { path: &#x27;**&#x27;, redirectTo: &#x27;inicio&#x27; }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Rutas de la aplicación. Agrupa las páginas de juegos, autenticación
+y administración. Las páginas (excepto Inicio) se cargan de forma diferida
+con <code>loadComponent</code>. Cualquier ruta desconocida redirige a <code>/inicio</code>.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/app.routes.server.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="serverRoutes"></a>
+                    <span class="name">
+                        <span ><b>serverRoutes</b></span>
+                        <a href="#serverRoutes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ServerRoute[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  {
+    path: &#x27;**&#x27;,
+    renderMode: 2
+  }
+]</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'miscellaneous-variables';
+            var COMPODOC_CURRENT_PAGE_URL = 'variables.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
