@@ -20,7 +20,7 @@
       "nombre": "Dominio de los Elementos",
       "categoria": "estrategia",
       "precio": 20000,
-      "stock": 7,
+      "stock": 8,
       "imagen": "/estrategia/dominio.png",
       "id": 1
     },
@@ -33,12 +33,12 @@
       "imagen": "/estrategia/caza.png"
     },
     {
-      "id": 3,
       "nombre": "Criaturas De Las Sombras",
       "categoria": "estrategia",
       "precio": 35000,
-      "stock": 0,
-      "imagen": "/estrategia/criaturas.png"
+      "stock": 1,
+      "imagen": "/estrategia/criaturas.png",
+      "id": 3
     },
     {
       "id": 4,
