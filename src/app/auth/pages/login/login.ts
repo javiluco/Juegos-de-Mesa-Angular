@@ -87,7 +87,7 @@ export default class Login {
  * si las credenciales son incorrectas muestra `errorLogin`; si son correctas
  * limpia el formulario y redirige según el rol.
  */
-  onSave() {
+  async onSave() {
     this.errorLogin.set(null);
 
     if (this.formLogin.invalid) {
@@ -96,7 +96,13 @@ export default class Login {
     }
 
     const { inputEmail, inputPassword } = this.formLogin.value;
-    const loginExitoso = this.auth.login(inputEmail, inputPassword);
+     let loginExitoso: boolean;
+    try {
+      loginExitoso = await this.auth.login(inputEmail, inputPassword);
+    } catch {
+      this.errorLogin.set('No se pudo conectar con el servidor. Intenta más tarde.');
+      return;
+    }
 
     if (!loginExitoso) {
       this.errorLogin.set('Correo o contraseña incorrectos.');

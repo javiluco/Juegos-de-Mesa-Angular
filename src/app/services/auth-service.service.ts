@@ -1,14 +1,9 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
+import { Usuario } from '../models/usuario';
+import { API_URL } from './api.config';
 
-/**
- * @description Usuario guardado en `localStorage` (clave `usuariosDB`).
- */
-export interface Usuario {
-  email: string;
-  password: string;
-  rol: 'user' | 'admin';
-  nombre: string;
-}
 
 /**
  * @description Datos de la sesión activa, guardados en `localStorage` (clave `sesionActiva`).
@@ -29,19 +24,13 @@ export interface SesionActiva {
   providedIn: 'root'
 })
 export class AuthService {
-  /** @description Usuarios de prueba que se cargan si no existe `usuariosDB`. */
-  private readonly usuariosIniciales: Usuario[] = [
-    { email: 'admin@gmail.com', password: 'Contrasena123.', rol: 'admin', nombre: 'Administrador' },
-    { email: 'user@gmail.com', password: 'Contrasena123.', rol: 'user', nombre: 'Alex Rojas' }
-  ];
+  /** @description Cliente HTTP para consumir JSON Server. */
+  private readonly http = inject(HttpClient);
+  /** @description URL del recurso `usuarios` en JSON Server. */
+  private readonly url = `${API_URL}/usuarios`;
 
   /** @description Sesión activa, o `null` si nadie ha iniciado sesión. */
   sesion = signal<SesionActiva | null>(this.leerSesionInicial());
-
-  /** @description Carga los usuarios de prueba en `localStorage` al crear el servicio. */
-  constructor() {
-    this.inicializarDatosPredefinidos();
-  }
 
   /**
    * @description Comprueba si el código se ejecuta en el navegador (y no en el servidor con SSR).
@@ -62,29 +51,20 @@ export class AuthService {
   }
 
   /**
- * @description Guarda los usuarios de prueba en `localStorage` si aún no existe `usuariosDB`.
- */
-  inicializarDatosPredefinidos(): void {
-    if (!this.isBrowser()) return;
-    if (!localStorage.getItem('usuariosDB')) {
-      localStorage.setItem('usuariosDB', JSON.stringify(this.usuariosIniciales));
-    }
-  }
-
-  /**
-    * @description Valida las credenciales y, si son correctas, guarda la sesión activa.
-    * @param email Correo ingresado.
-    * @param password Contraseña ingresada.
-    * @returns `true` si el login fue exitoso, `false` si las credenciales son incorrectas.
-    */
-  login(email: string, password: string): boolean {
+   * @description Busca el usuario por email en JSON Server, valida la contraseña
+   * y, si es correcta, guarda la sesión activa.
+   * @param email Correo ingresado.
+   * @param password Contraseña ingresada.
+   * @returns `true` si el login fue exitoso, `false` si las credenciales son incorrectas.
+   * @throws Si no se puede conectar con JSON Server.
+   */
+  async login(email: string, password: string): Promise<boolean> {
     if (!this.isBrowser()) return false;
-    this.inicializarDatosPredefinidos();
 
-    const usuarios: Usuario[] = JSON.parse(localStorage.getItem('usuariosDB') || '[]');
-    const encontrado = usuarios.find(
-      u => u.email.toLowerCase() === email.trim().toLowerCase() && u.password === password
+    const usuarios = await firstValueFrom(
+      this.http.get<Usuario[]>(this.url, { params: { email: email.trim().toLowerCase() } })
     );
+    const encontrado = usuarios.find(u => u.password === password);
 
     if (!encontrado) {
       return false;
@@ -100,7 +80,6 @@ export class AuthService {
     this.sesion.set(nuevaSesion);
     return true;
   }
-
 
   /**
    * @description Cierra la sesión: la borra de `localStorage` y deja la signal `sesion` en `null`.
