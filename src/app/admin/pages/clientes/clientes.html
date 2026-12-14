@@ -6,17 +6,82 @@
                 <div class="card mb-2 p-2">
                     <div class="card-body text-center">
                         <div class="container px-0">
-                            <div class="row align-items-center justify-content-between mb-2">
+                            <div class="row align-items-center justify-content-center mb-2">
                                 <div class="col-auto">
                                     <h5 class="mb-0 fw-bold">Listado de Clientes</h5>
-                                </div>
-                                <div class="col-auto">
-                                    <button class="btn btn-primary btn-sm px-4">Nuevo Cliente</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                @if (errorApi()) {
+                <div class="alert alert-danger py-2 mb-2" role="alert">{{ errorApi() }}</div>
+                }
+
+                <!-- formulario editar cliente -->
+                @if (clienteEditando(); as cliente) {
+                <div class="card mt-2 p-2">
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-3">Editar cliente #{{ cliente.id }}</h5>
+                        <form novalidate [formGroup]="formCliente" (ngSubmit)="guardar()">
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-3">
+                                    <label for="inputNombre" class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="inputNombre" formControlName="nombre">
+                                    @if (campoInvalido('nombre')) {
+                                    <div class="form-text text-danger">{{ errorDelCampo('nombre') }}</div>
+                                    }
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="inputApellido" class="form-label">Apellido</label>
+                                    <input type="text" class="form-control" id="inputApellido"
+                                        formControlName="apellido">
+                                    @if (campoInvalido('apellido')) {
+                                    <div class="form-text text-danger">{{ errorDelCampo('apellido') }}</div>
+                                    }
+                                </div>
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-md-4 mb-3">
+                                    <label for="inputFecha" class="form-label">Fecha de nacimiento</label>
+                                    <input type="date" class="form-control" id="inputFecha"
+                                        formControlName="fechaNacimiento">
+                                    @if (campoInvalido('fechaNacimiento')) {
+                                    <div class="form-text text-danger">{{ errorDelCampo('fechaNacimiento') }}</div>
+                                    }
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="inputUsuario" class="form-label">Nombre de usuario</label>
+                                    <input type="text" class="form-control" id="inputUsuario" formControlName="usuario">
+                                    @if (campoInvalido('usuario')) {
+                                    <div class="form-text text-danger">{{ errorDelCampo('usuario') }}</div>
+                                    }
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="inputCorreo" class="form-label">Correo</label>
+                                    <input type="email" class="form-control" id="inputCorreo" formControlName="email">
+                                    @if (campoInvalido('email')) {
+                                    <div class="form-text text-danger">{{ errorDelCampo('email') }}</div>
+                                    }
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputDireccion" class="form-label">Dirección (opcional)</label>
+                                <input type="text" class="form-control" id="inputDireccion" formControlName="direccion">
+                            </div>
+                            <div class="d-flex gap-2 justify-content-end">
+                                <button type="button" class="btn btn-outline-secondary btn-sm px-4"
+                                    (click)="cancelar()">Cancelar</button>
+                                <button type="submit" class="btn btn-primary btn-sm px-4" [disabled]="guardando()">
+                                    {{ guardando() ? 'Guardando...' : 'Guardar' }}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                }
+
                 <!-- Clientes-->
                 <div class="card mt-2 p-2">
                     <div class="card-body ">
@@ -37,7 +102,8 @@
                                     </thead>
                                     <tbody class="table-group-divider" id="tablaClientes">
                                         @for (usuarioDB of usuarios(); track usuarioDB.id) {
-                                            <tr cliente-table [usuarioDB]="usuarioDB"></tr>
+                                        <tr cliente-table [usuarioDB]="usuarioDB" (editar)="editarCliente($event)"
+                                            (eliminar)="eliminarCliente($event)"></tr>
                                         }
 
                                     </tbody>

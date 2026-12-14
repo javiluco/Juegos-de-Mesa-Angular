@@ -2,17 +2,68 @@
   "usuarios": [
     {
       "id": 1,
+      "nombre": "Administrador",
+      "apellido": "Tienda",
+      "fechaNacimiento": "1990-01-01",
+      "usuario": "admin",
       "email": "admin@gmail.com",
       "password": "Contrasena123.",
-      "rol": "admin",
-      "nombre": "Administrador"
+      "rol": "admin"
     },
     {
       "id": 2,
+      "nombre": "Alex",
+      "apellido": "Rojas",
+      "fechaNacimiento": "2005-03-14",
+      "usuario": "jugador123",
       "email": "user@gmail.com",
       "password": "Contrasena123.",
       "rol": "user",
-      "nombre": "Alex Rojas"
+      "direccion": "Av. Pedro Aguirre Cerda 4521, Cerrillos"
+    },
+    {
+      "id": 3,
+      "nombre": "Matías",
+      "apellido": "González",
+      "fechaNacimiento": "1998-11-02",
+      "usuario": "matias.gonzalez",
+      "email": "matias.gonzalez@hotmail.com",
+      "password": "Contrasena123.",
+      "rol": "user",
+      "direccion": "Los Olmos 1280, Maipú"
+    },
+    {
+      "id": 4,
+      "nombre": "Valentina",
+      "apellido": "Muñoz",
+      "fechaNacimiento": "2010-07-25",
+      "usuario": "vale.munoz",
+      "email": "valentina.munoz@outlook.com",
+      "password": "Contrasena123.",
+      "rol": "user",
+      "direccion": "Av. Providencia 2345, Providencia"
+    },
+    {
+      "id": 5,
+      "nombre": "Sebastián",
+      "apellido": "Rojas",
+      "fechaNacimiento": "1989-12-09",
+      "usuario": "seba.rojas",
+      "email": "sebastian.rojas@gmail.com",
+      "password": "Contrasena123.",
+      "rol": "user",
+      "direccion": "Calle Santa Rosa 987, Santiago Centro"
+    },
+    {
+      "id": 6,
+      "nombre": "Francisca",
+      "apellido": "Díaz",
+      "fechaNacimiento": "2002-11-15",
+      "usuario": "fran.diaz",
+      "email": "francisca.diaz@gmail.com",
+      "password": "Contrasena123.",
+      "rol": "user",
+      "direccion": "Pasaje Los Aromos 342, La Florida"
     }
   ],
   "juegos": [
@@ -20,7 +71,7 @@
       "nombre": "Dominio de los Elementos",
       "categoria": "estrategia",
       "precio": 20000,
-      "stock": 8,
+      "stock": 7,
       "imagen": "/estrategia/dominio.png",
       "id": 1
     },
@@ -33,12 +84,12 @@
       "imagen": "/estrategia/caza.png"
     },
     {
+      "id": 3,
       "nombre": "Criaturas De Las Sombras",
       "categoria": "estrategia",
       "precio": 35000,
-      "stock": 1,
-      "imagen": "/estrategia/criaturas.png",
-      "id": 3
+      "stock": 0,
+      "imagen": "/estrategia/criaturas.png"
     },
     {
       "id": 4,
@@ -111,53 +162,6 @@
       "precio": 12000,
       "stock": 10,
       "imagen": "/party/mal-trago.png"
-    }
-  ],
-  "clientes": [
-    {
-      "id": 1,
-      "nombre": "Alex",
-      "apellido": "Rojas",
-      "fechaNacimiento": "2005-03-14",
-      "usuario": "jugador123",
-      "correo": "jugador123@gmail.com",
-      "direccion": "Av. Pedro Aguirre Cerda 4521, Cerrillos"
-    },
-    {
-      "id": 2,
-      "nombre": "Matías",
-      "apellido": "González",
-      "fechaNacimiento": "1998-11-02",
-      "usuario": "matias.gonzalez",
-      "correo": "matias.gonzalez@hotmail.com",
-      "direccion": "Los Olmos 1280, Maipú"
-    },
-    {
-      "id": 3,
-      "nombre": "Valentina",
-      "apellido": "Muñoz",
-      "fechaNacimiento": "2010-07-25",
-      "usuario": "vale.munoz",
-      "correo": "valentina.munoz@outlook.com",
-      "direccion": "Av. Providencia 2345, Providencia"
-    },
-    {
-      "id": 4,
-      "nombre": "Sebastián",
-      "apellido": "Rojas",
-      "fechaNacimiento": "1989-12-09",
-      "usuario": "seba.rojas",
-      "correo": "sebastian.rojas@gmail.com",
-      "direccion": "Calle Santa Rosa 987, Santiago Centro"
-    },
-    {
-      "id": 5,
-      "nombre": "Francisca",
-      "apellido": "Díaz",
-      "fechaNacimiento": "2002-05-30",
-      "usuario": "fran.diaz",
-      "correo": "francisca.diaz@yahoo.com",
-      "direccion": "Pasaje Los Aromos 342, La Florida"
     }
   ]
 }

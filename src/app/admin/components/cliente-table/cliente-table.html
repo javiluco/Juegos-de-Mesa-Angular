@@ -4,11 +4,11 @@
 </td>
 <td>{{ usuarioDB().fechaNacimiento | edad }}  </td>
 <td> {{usuarioDB().usuario}} </td>
-<td>{{usuarioDB().correo}}</td>
+<td>{{usuarioDB().email}}</td>
 <td>{{usuarioDB().direccion}}</td>
 <td>
     <div class="inventario-acciones">
-        <button type="button" class="inventario-btn" [attr.data-editar]="usuarioDB().id">Editar</button>
-        <button type="button" class="inventario-btn peligro" [attr.data-eliminar]="usuarioDB().id">Eliminar</button>
+        <button type="button" class="inventario-btn m-2" (click)="editar.emit(usuarioDB())">Editar</button>
+        <button type="button" class="inventario-btn peligro" (click)="eliminar.emit(usuarioDB())">Eliminar</button>
     </div>
 </td>

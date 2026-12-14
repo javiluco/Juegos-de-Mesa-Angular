@@ -1,6 +1,6 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { EdadPipe } from '../../../pipes/edad-pipe';
-import { Cliente } from '../../../models/cliente';
+import { Usuario } from '../../../models/usuario';
 
 /**
  * @description
@@ -16,5 +16,9 @@ import { Cliente } from '../../../models/cliente';
 })
 export class ClienteTable {
   /** @description Cliente que se muestra en la fila (input obligatorio). */
-  usuarioDB = input.required<Cliente>();
+  usuarioDB = input.required<Usuario>();
+  /** @description Se emite con el cliente de la fila al presionar Editar. */
+  editar = output<Usuario>();
+  /** @description Se emite con el cliente de la fila al presionar Eliminar. */
+  eliminar = output<Usuario>();
 }

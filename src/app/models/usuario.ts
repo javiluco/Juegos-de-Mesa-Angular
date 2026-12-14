@@ -4,14 +4,22 @@ export type Rol = 'admin' | 'user';
 /**
  * @description
  * Usuario que puede iniciar sesión en la aplicación.
+ * Un cliente es un usuario con rol `user`.
  */
 export interface Usuario {
   id: number;
+  nombre: string;
+  apellido: string;
+  fechaNacimiento: string;
+  usuario: string;
   email: string;
   password: string;
   rol: Rol;
-  nombre: string;
+  direccion?: string;
 }
 
-/** @description Datos de la sesión activa: el usuario sin su contraseña. */
-export type Sesion = Omit<Usuario, 'password'>;
+/** @description Datos de un usuario nuevo: sin `id` (lo asigna JSON Server). */
+export type NuevoUsuario = Omit<Usuario, 'id'>;
+
+/** @description Datos que el administrador puede editar de un cliente (no la contraseña ni el rol). */
+export type DatosCliente = Omit<Usuario, 'id' | 'password' | 'rol'>;
