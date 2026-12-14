@@ -1,14 +1,31 @@
 <div class="col d-flex justify-content-center h-100">
-    <article class="card" [class]="juego().tema">
-        <img [src]="juego().img" class="card-img-top card-img " [alt]="juego().titulo">
+    <article class="card" [class]="tema()">
+        <img [src]="juego().imagen" class="card-img-top card-img " [alt]="juego().nombre">
         @if ( juego().descuento > 0) {
             <span class="descuento">-{{juego().descuento}}%</span>
         }
         <div class="card-body card-body-mesure ">
-            <h4 class="card-title">{{juego().titulo}}</h4>
-            <p>{{juego().valor| currency:'CLP' }}</p>
+            <h4 class="card-title">{{juego().nombre}}</h4>
+            <p>
+                @if (juego().descuento > 0) {
+                    <s class="text-muted me-2">{{ juego().precio | currency:'CLP' }}</s>
+                }
+                {{ precioConDescuento() | currency:'CLP' }}
+            </p>
             <p class="card-text">{{juego().descripcion}}</p>
-            <button class="btn btn-primary" style="margin-top: auto; align-self: flex-start;">Comprar</button>
+            <div class="d-flex align-items-center gap-2" style="margin-top: auto;">
+                @if (juego().stock === 0) {
+                    <button class="btn btn-secondary" disabled>Sin stock</button>
+                } @else {
+                    <button type="button" class="btn btn-primary" [disabled]="sinStockDisponible()"
+                        (click)="agregarAlCarrito()">
+                        Agregar al carrito
+                    </button>
+                }
+                @if (mensaje()) {
+                    <small class="fw-semibold" role="status">{{ mensaje() }}</small>
+                }
+            </div>
         </div>
     </article>
 </div>

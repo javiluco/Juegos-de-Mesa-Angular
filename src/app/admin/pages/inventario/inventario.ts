@@ -56,15 +56,19 @@ export default class Inventario {
    * - `nombre`: obligatorio, máximo 80 caracteres.
    * - `categoria`: obligatoria.
    * - `precio`: obligatorio, número entero mayor o igual a 0.
+   * - `descuento`: obligatorio, número entero entre 0 y 100.
    * - `stock`: obligatorio, número entero mayor o igual a 0.
+   * - `descripcion`: opcional, se muestra en el catálogo.
    * - `imagen`: ruta opcional de la imagen.
    */
   formJuego = this.fb.nonNullable.group({
     nombre: ['', [Validators.required, Validators.maxLength(80)]],
     categoria: ['', Validators.required],
     precio: [0, [Validators.required, Validators.min(0), Validators.pattern('^[0-9]+$')]],
+    descuento: [0, [Validators.required, Validators.min(0), Validators.max(100), Validators.pattern('^[0-9]+$')]],
     stock: [0, [Validators.required, Validators.min(0), Validators.pattern('^[0-9]+$')]],
     imagen: [''],
+    descripcion: [''],
   });
 
   /**
@@ -87,6 +91,7 @@ export default class Inventario {
     if (!errors) return null;
     if (errors['required']) return 'Este campo es obligatorio';
     if (errors['maxlength']) return `Máximo de ${errors['maxlength'].requiredLength} caracteres.`;
+    if (errors['max']) return `Máximo ${errors['max'].max}.`;
     if (errors['min'] || errors['pattern']) return 'Debe ser un número entero mayor o igual a 0.';
     return null;
   }
@@ -110,8 +115,10 @@ export default class Inventario {
       nombre: juego.nombre,
       categoria: juego.categoria,
       precio: juego.precio,
+      descuento: juego.descuento ?? 0,
       stock: juego.stock,
       imagen: juego.imagen,
+      descripcion: juego.descripcion ?? '',
     });
     this.mostrarFormulario.set(true);
   }
@@ -139,8 +146,10 @@ export default class Inventario {
       nombre: valores.nombre.trim(),
       categoria: valores.categoria,
       precio: Number(valores.precio),
+      descuento: Number(valores.descuento),
       stock: Number(valores.stock),
       imagen: valores.imagen.trim(),
+      descripcion: valores.descripcion.trim(),
     };
 
     this.errorApi.set(null);

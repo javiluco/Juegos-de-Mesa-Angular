@@ -1,6 +1,7 @@
 import { Component, afterNextRender, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../services/auth-service.service';
+import { CarritoService } from '../../../services/carrito.service';
 
 /**
  * @description Opción del menú de navegación.
@@ -28,6 +29,8 @@ export class Nav {
   private auth = inject(AuthService);
   /** @description Router para navegar al cerrar sesión. */
   private router = inject(Router);
+  /** @description Servicio del carrito (para mostrar cuántos productos tiene). */
+  carrito = inject(CarritoService);
 
   /** @description Todas las opciones posibles del menú, con el rol que puede verlas. */
   allNavOptions: NavOption[] = [

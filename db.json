@@ -66,12 +66,12 @@
       "direccion": "Pasaje Los Aromos 342, La Florida"
     },
     {
-      "nombre": "Maria",
+      "nombre": "Mari",
       "apellido": "Lobo",
       "usuario": "marilobo",
-      "fechaNacimiento": "2005-12-05",
+      "fechaNacimiento": "2001-01-02",
       "email": "mar@gmail.com",
-      "password": "Contrasena123.",
+      "password": "Contrasena.",
       "direccion": "",
       "rol": "user",
       "id": 7
@@ -79,100 +79,124 @@
   ],
   "juegos": [
     {
+      "id": 1,
       "nombre": "Dominio de los Elementos",
       "categoria": "estrategia",
       "precio": 20000,
+      "descuento": 25,
       "stock": 7,
       "imagen": "/estrategia/dominio.png",
-      "id": 1
+      "descripcion": "Canaliza la magia del bosque y enfréntate a los Sabios rivales en este juego estratégico de creación de mazos de los creadores de Here to Slay y Criaturas de las Sombras. Invoca a los Guerreros elementales de las facciones del Guijarro, la Gota, la Rama y la Hoja y enzárzate en combate para demostrar tu destreza. En el curso de la batalla subirás de nivel y accederás a habilidades nuevas y extraordinarias, y también a los poderosos Campeones elementales. Cuando todo haya terminado, ¿te habrás hecho con la victoria?"
     },
     {
       "id": 2,
       "nombre": "Caza Bombas",
       "categoria": "estrategia",
       "precio": 45000,
+      "descuento": 0,
       "stock": 3,
-      "imagen": "/estrategia/caza.png"
+      "imagen": "/estrategia/caza.png",
+      "descripcion": "Hay una bomba llena de cables y la cuenta atrás ha empezado. ¿A quién van a llamar? A vosotros… ¡Los Caza Bombas! Sois un equipo de artificieros con los nervios de acero. Turno a turno, trataréis de descubrir qué cables tienen los demás para cortarlos de forma segura. Contáis con las mejores herramientas, que os facilitarán el trabajo, pero cada vez las misiones serán más difíciles…"
     },
     {
       "id": 3,
       "nombre": "Criaturas De Las Sombras",
       "categoria": "estrategia",
       "precio": 35000,
+      "descuento": 0,
       "stock": 0,
-      "imagen": "/estrategia/criaturas.png"
+      "imagen": "/estrategia/criaturas.png",
+      "descripcion": "Explora un oscuro y encantado mundo y enfréntate a tus oponentes en este juego de mesa de estrategia por turnos para 2 a 4 jugadores. Durante el juego, recolectarás recursos, aprenderás nuevos hechizos, invocarás a un compañero y, si tienes suerte, evolucionarás a tu Forma Sombra. Todo en una sola misión para convertirte en el mejor Shadow Caster. ¡El último jugador en mantenerse en pie tras esta batalla supernatural gana la partida!"
     },
     {
       "id": 4,
       "nombre": "Smart 10 - Familiar",
       "categoria": "familiares",
       "precio": 20000,
+      "descuento": 5,
       "stock": 12,
-      "imagen": "/familiar/smart.png"
+      "imagen": "/familiar/smart.png",
+      "descripcion": "La agilidad de Smart 10 ahora también adaptada a los miembros más jóvenes para que las partidas sean para toda la familia. Smart10 es un juego de preguntas donde los jugadores no deberán esperar demasiado su turno. Las preguntas ofrecen 10 posibles respuestas y todos los jugadores tendrán la oportunidad de contestar en cada una de las preguntas."
     },
     {
       "id": 5,
       "nombre": "Got Five",
       "categoria": "familiares",
       "precio": 30000,
+      "descuento": 0,
       "stock": 6,
-      "imagen": "/familiar/Got Five.png"
+      "imagen": "/familiar/Got Five.png",
+      "descripcion": "¡Descifra los números ocultos antes que los demás! En Got Five!, cada jugador deberá resolver un rompecabezas lógico utilizando deducción, observación y pistas compartidas para descubrir los cinco números secretos escondidos en su soporte. El desafío está en que puedes ver las fichas de todos los demás… excepto las tuyas."
     },
     {
       "id": 6,
       "nombre": "What Do You Meme? Edición Familiar",
       "categoria": "familiares",
       "precio": 10000,
+      "descuento": 0,
       "stock": 15,
-      "imagen": "/familiar/meme.png"
+      "imagen": "/familiar/meme.png",
+      "descripcion": "¡Tu juego de memes favorito ahora para toda la familia! Compite por crear el meme más divertido combinando cartas de Oración con la carta de Foto que esté en juego. Contenido: 300 cartas de Oración 65 cartas de Foto 1 Caballete"
     },
     {
       "id": 7,
       "nombre": "UNO Clásico",
       "categoria": "cartas",
       "precio": 6000,
+      "descuento": 0,
       "stock": 30,
-      "imagen": "/cartas2.png"
+      "imagen": "/cartas2.png",
+      "descripcion": "UNO es el juego clásico de mesa en donde los jugadores toman turnos para hacer pares con la carta que se muestra en la parte superior de la baraja siendo estas del mismo color o número. En este juego también encontrarás cartas como saltar, reversa, toma 2, comodín, y toma 4. Pero debes estar muy atento porque cuando te vaya quedando una sola carta debes gritar ¡UNO!. Con UNO pasarás interminables horas de diversión y entretención junto a tus amigos y familiares."
     },
     {
       "id": 8,
       "nombre": "Flip 7",
       "categoria": "cartas",
       "precio": 17000,
+      "descuento": 0,
       "stock": 4,
-      "imagen": "/cartas/flip7.png"
+      "imagen": "/cartas/flip7.png",
+      "descripcion": "Da vuelta cartas una por una, sin repetir el mismo número dos veces. ¿Suena fácil? ¡Piénsalo de nuevo! No es una baraja cualquiera… En Flip 7 solo hay una carta de 1, dos cartas de 2, tres cartas de 3, etc., además de un montón de cartas especiales que pueden darte puntos extra, darte una segunda oportunidad o congelarte a ti o a tus oponentes en seco. ¿Eres del tipo de jugador que prefiere jugar seguro y asegurar puntos antes de arriesgarse a perderlo todo, o te atreves a jugártela para conseguir los puntos de bonificación volteando siete seguidas?"
     },
     {
       "id": 9,
       "nombre": "Pokemon TCG - Enhanced 2-Pack Blister Q4 2026",
       "categoria": "cartas",
       "precio": 15000,
+      "descuento": 0,
       "stock": 20,
-      "imagen": "/cartas/pokemon.png"
+      "imagen": "/cartas/pokemon.png",
+      "descripcion": "En una partida de Pokémon Trading Card Game, los jugadores asumen el papel de un entrenador Pokémon durante un combate de forma análoga a los videojuegos. Para poder jugar, cada jugador debe tener una baraja de 60 cartas que habrá preparado previamente. La composición de las barajas es libre. Los jugadores se colocarán uno frente a otro, distribuyendo el espacio de juego de manera que cada jugador posea la mitad del tablero, Cada jugador tendrá frente a él cinco espacios diferenciados"
     },
     {
       "id": 10,
       "nombre": "La Feria De Las Pulgas De Titirilquen",
       "categoria": "party",
       "precio": 20000,
+      "descuento": 25,
       "stock": 7,
-      "imagen": "/party/feria.png"
+      "imagen": "/party/feria.png",
+      "descripcion": "El pueblo de Titirilquén está emocionado: ha comenzado la feria de las pulgas de la ciudad. En distintos puestos se ofrecen las chucherías más llamativas. Para ganar deberás ser lo muy velóz. Debes juntar todas las chucherías de un tipo antes que el resto. ¡Descubre esta frenética reimplementación del clásico Pit, un juego sin turnos y con muchos gritos!"
     },
     {
       "id": 11,
       "nombre": "Telestrations",
       "categoria": "party",
       "precio": 30000,
+      "descuento": 0,
       "stock": 2,
-      "imagen": "/party2.png"
+      "imagen": "/party2.png",
+      "descripcion": "¡El juego para fiestas de dibujar, pasar y adivinar donde reirás a carcajadas! Dibuja lo que ves y luego adivina lo que viste. Todos los jugadores simultáneamente dibujan, pasan, adivinan y ríen para revelar resultados hilarantes e impredecibles. Contenido: - Más de 1700 palabras - 8 rotuladores - 8 borradores - 8 cuadernos de dibujo reutilizables - Reloj de arena de 60 segundos - Reglamento - 1 dado"
     },
     {
       "id": 12,
       "nombre": "Mal Trago",
       "categoria": "party",
       "precio": 12000,
+      "descuento": 0,
       "stock": 10,
-      "imagen": "/party/mal-trago.png"
+      "imagen": "/party/mal-trago.png",
+      "descripcion": "Mal Trago es un party-goblin para grupos de 4 a 10 goblins, recomendado para goblins a partir de 8 años y con una duración aproximada de 15-20 minutos. En Mal Trago encontraremos pociones, conjuros, antídotos, goblins y sobretodo ¡¡MUCHAS RISAS!! ¿He dicho ya que hay goblins?"
     }
   ]
 }

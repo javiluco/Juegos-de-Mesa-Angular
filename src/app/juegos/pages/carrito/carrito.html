@@ -7,58 +7,63 @@
 
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <h3 class="fw-bold mb-0">Mi carrito</h3>
-                        <button class="btn btn-outline-danger btn-sm rounded-pill px-3">Vaciar carrito</button>
+                        @if (carrito.items().length) {
+                        <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3"
+                            (click)="carrito.vaciar()">Vaciar carrito</button>
+                        }
                     </div>
 
+                    @if (compraFinalizada()) {
+                    <div class="alert alert-success" role="alert">
+                        ¡Gracias por tu compra! Tu pedido fue recibido y pronto estará en camino.
+                    </div>
+                    }
 
                     <div class="d-flex flex-column gap-3">
-
+                        @for (item of carrito.items(); track item.juego.id) {
                         <div class="d-flex align-items-center justify-content-between p-3 border rounded-3 bg-light">
                             <div class="d-flex align-items-center gap-3">
-                                <img src="estrategia/caza.png" alt="Caza Bombas" class="rounded-3"
+                                <img [src]="item.juego.imagen" [alt]="item.juego.nombre" class="rounded-3"
                                     style="width: 60px; height: 60px; object-fit: cover;">
                                 <div>
-                                    <h6 class="fw-bold mb-1">Caza Bombas</h6>
-                                    <small class="text-muted">$45.000 c/u</small>
+                                    <h6 class="fw-bold mb-1">{{ item.juego.nombre }}</h6>
+                                    <small class="text-muted">
+                                        {{ precioFinal(item.juego) | currency:'CLP' }} c/u
+                                        @if (item.juego.descuento > 0) {
+                                        <span class="badge rounded-pill text-bg-success ms-1">-{{ item.juego.descuento }}%</span>
+                                        }
+                                    </small>
                                 </div>
                             </div>
 
                             <div class="d-flex align-items-center gap-3">
                                 <div class="input-group input-group-sm" style="width: 100px;">
-                                    <button class="btn btn-outline-secondary" type="button">-</button>
-                                    <input type="text" class="form-control text-center" value="1" readonly>
-                                    <button class="btn btn-outline-secondary" type="button">+</button>
+                                    <button class="btn btn-outline-secondary" type="button"
+                                        [disabled]="item.cantidad <= 1"
+                                        (click)="carrito.cambiarCantidad(item.juego.id, item.cantidad - 1)"
+                                        aria-label="Quitar una unidad">-</button>
+                                    <input type="text" class="form-control text-center" [value]="item.cantidad" readonly
+                                        aria-label="Cantidad">
+                                    <button class="btn btn-outline-secondary" type="button"
+                                        [disabled]="item.cantidad >= item.juego.stock"
+                                        (click)="carrito.cambiarCantidad(item.juego.id, item.cantidad + 1)"
+                                        aria-label="Agregar una unidad">+</button>
                                 </div>
-                                <span class="fw-bold text-dark"
-                                    style="min-width: 70px; text-align: right;">$45.000</span>
-                                <button class="btn btn-link text-danger p-0 text-decoration-none small">Quitar</button>
+                                <span class="fw-bold text-dark" style="min-width: 70px; text-align: right;">
+                                    {{ precioFinal(item.juego) * item.cantidad | currency:'CLP' }}
+                                </span>
+                                <button type="button" class="btn btn-link text-danger p-0 text-decoration-none small"
+                                    (click)="carrito.quitar(item.juego.id)">Quitar</button>
                             </div>
                         </div>
-
-                        <!-- Producto 2 -->
-                        <div class="d-flex align-items-center justify-content-between p-3 border rounded-3 bg-light">
-                            <div class="d-flex align-items-center gap-3">
-                                <img src="estrategia/criaturas.png" alt="Criaturas De Las Sombras" class="rounded-3"
-                                    style="width: 60px; height: 60px; object-fit: cover;">
-                                <div>
-                                    <h6 class="fw-bold mb-1">Criaturas De Las Sombras</h6>
-                                    <small class="text-muted">$35.000 c/u</small>
-                                </div>
-                            </div>
-
-                            <!-- Controles de cantidad y precio -->
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="input-group input-group-sm" style="width: 100px;">
-                                    <button class="btn btn-outline-secondary" type="button">-</button>
-                                    <input type="text" class="form-control text-center" value="1" readonly>
-                                    <button class="btn btn-outline-secondary" type="button">+</button>
-                                </div>
-                                <span class="fw-bold text-dark"
-                                    style="min-width: 70px; text-align: right;">$35.000</span>
-                                <button class="btn btn-link text-danger p-0 text-decoration-none small">Quitar</button>
-                            </div>
+                        } @empty {
+                        @if (!compraFinalizada()) {
+                        <div class="text-center text-muted py-4">
+                            <p class="mb-3">Tu carrito está vacío.</p>
+                            <a routerLink="/inicio" class="btn btn-primary btn-sm rounded-pill px-4">Ver juegos</a>
                         </div>
-
+                        }
+                        }
                     </div>
                 </div>
             </div>
@@ -70,24 +75,25 @@
 
 
                     <div class="d-flex justify-content-between mb-2">
-                        <span class="text-muted">Productos (2)</span>
-                        <span class="fw-bold">$80.000</span>
+                        <span class="text-muted">Productos ({{ carrito.cantidadTotal() }})</span>
+                        <span class="fw-bold">{{ carrito.subtotal() | currency:'CLP' }}</span>
                     </div>
                     <div class="d-flex justify-content-between mb-3">
                         <span class="text-muted">Envío</span>
-                        <span class="fw-bold">$3.000</span>
+                        <span class="fw-bold">{{ carrito.envio() | currency:'CLP' }}</span>
                     </div>
 
                     <hr class="text-muted opacity-25">
 
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <span class="fw-bold fs-5">Total</span>
-                        <span class="fw-bold fs-4 text-dark">$83.000</span>
+                        <span class="fw-bold fs-4 text-dark">{{ carrito.total() | currency:'CLP' }}</span>
                     </div>
 
-                    <button class="btn btn-primary w-150 py-2 rounded-pill mb-2 fw-semibold">Finalizar
+                    <button type="button" class="btn btn-primary w-150 py-2 rounded-pill mb-2 fw-semibold"
+                        [disabled]="!carrito.items().length" (click)="finalizarCompra()">Finalizar
                         compra</button>
-                    <a href="index.html" class="btn btn-link text-center text-decoration-none text-muted small">Seguir
+                    <a routerLink="/inicio" class="btn btn-link text-center text-decoration-none text-muted small">Seguir
                         comprando</a>
                 </div>
             </div>

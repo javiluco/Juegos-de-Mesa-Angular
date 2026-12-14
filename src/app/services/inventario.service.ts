@@ -1,6 +1,5 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Juego } from '../models/juego';
-import { JUEGOS_INVENTARIO } from '../data/datos-iniciales';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { API_URL } from './api.config';
