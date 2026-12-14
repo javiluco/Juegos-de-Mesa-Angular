@@ -1,7 +1,7 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { Usuario } from '../models/usuario';
+import { NuevoUsuario, Usuario } from '../models/usuario';
 import { API_URL } from './api.config';
 
 
@@ -9,6 +9,7 @@ import { API_URL } from './api.config';
  * @description Datos de la sesión activa, guardados en `localStorage` (clave `sesionActiva`).
  */
 export interface SesionActiva {
+  id?: number;
   email: string;
   nombre: string;
   rol: 'user' | 'admin';
@@ -16,9 +17,10 @@ export interface SesionActiva {
 
 /**
  * @description
- * Servicio de autenticación. Guarda los usuarios y la sesión activa en
- * `localStorage` y expone la sesión como signal para que el 
- *  navbar reaccionen al login y logout.
+ * Servicio de autenticación. Registra clientes y valida las credenciales contra
+ * JSON Server (`/usuarios`), guarda la sesión activa en `localStorage` y la
+ * expone como signal para que los componentes 
+ * reaccionen al login y logout.
  */
 @Injectable({
   providedIn: 'root'
@@ -71,6 +73,7 @@ export class AuthService {
     }
 
     const nuevaSesion: SesionActiva = {
+      id: encontrado.id,
       email: encontrado.email,
       nombre: encontrado.nombre,
       rol: encontrado.rol
@@ -79,6 +82,55 @@ export class AuthService {
     localStorage.setItem('sesionActiva', JSON.stringify(nuevaSesion));
     this.sesion.set(nuevaSesion);
     return true;
+  }
+
+
+  /**
+   * @description Obtiene desde JSON Server los datos completos del usuario logeado
+   * (`GET /usuarios/:id`).
+   * @returns El usuario logeado, o `null` si no hay sesión o ya no existe.
+   * @throws Si no se puede conectar con JSON Server.
+   */
+  async obtenerUsuarioActual(): Promise<Usuario | null> {
+    const sesion = this.sesion();
+    if (!sesion) return null;
+
+    if (sesion.id != null) {
+      try {
+        return await firstValueFrom(this.http.get<Usuario>(`${this.url}/${sesion.id}`));
+      } catch (err) {
+        if (err instanceof HttpErrorResponse && err.status === 404) return null;
+        throw err;
+      }
+    }
+
+    const usuarios = await firstValueFrom(
+      this.http.get<Usuario[]>(this.url, { params: { email: sesion.email } })
+    );
+    return usuarios[0] ?? null;
+  }
+
+  /**
+   * @description Registra un cliente nuevo (`POST /usuarios` con rol `user`),
+   * comprobando antes que el email y el nombre de usuario no estén en uso.
+   * @param datos Datos del formulario de registro.
+   * @returns `'ok'` si se creó, `'email-existe'` o `'usuario-existe'` si ya están en uso.
+   * @throws Si no se puede conectar con JSON Server.
+   */
+  async registrar(datos: Omit<NuevoUsuario, 'rol'>): Promise<'ok' | 'email-existe' | 'usuario-existe'> {
+    const email = datos.email.trim().toLowerCase();
+    const usuario = datos.usuario.trim();
+
+    const [mismoEmail, mismoUsuario] = await Promise.all([
+      firstValueFrom(this.http.get<Usuario[]>(this.url, { params: { email } })),
+      firstValueFrom(this.http.get<Usuario[]>(this.url, { params: { usuario } })),
+    ]);
+    if (mismoEmail.length) return 'email-existe';
+    if (mismoUsuario.length) return 'usuario-existe';
+
+    const nuevo: NuevoUsuario = { ...datos, email, usuario, rol: 'user' };
+    await firstValueFrom(this.http.post<Usuario>(this.url, nuevo));
+    return 'ok';
   }
 
   /**
