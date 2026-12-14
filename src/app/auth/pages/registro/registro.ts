@@ -1,15 +1,16 @@
-import { JsonPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../../services/auth-service.service';
 
 /**
  * @description
  * Página de registro de nuevos clientes. Valida datos personales,
- * email, contraseña y que ambas contraseñas coincidan.
+ * email, contraseña y que ambas contraseñas coincidan, y crea el cliente
+ * en JSON Server
  */
 @Component({
-  imports: [RouterLink,ReactiveFormsModule],
+  imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-registro',
   styleUrl: './registro.css',
   templateUrl: './registro.html',
@@ -20,6 +21,15 @@ export default class Registro {
   emailPattern = '^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$';
   /** @description Constructor de formularios reactivos. */
   fb = inject(FormBuilder);
+  /** @description Servicio de autenticación (registra al cliente). */
+  private auth = inject(AuthService);
+  /** @description Router para ir al login después de registrarse. */
+  private router = inject(Router);
+
+  /** @description Mensaje de error del registro (`null` si no hay error). */
+  errorRegistro = signal<string | null>(null);
+  /** @description Indica si el registro se está enviando a la API. */
+  enviando = signal(false);
 
   /**
    * @description
@@ -101,20 +111,46 @@ export default class Registro {
   /**
   * @description
   * Envía el formulario. Si es inválido marca los campos como tocados;
-  * si es válido muestra los datos en consola y limpia el formulario.
+   * si es válido crea el cliente en JSON Server y redirige al login.
+   * Muestra un error si el email o el usuario ya existen, o si la API no responde.
   */
-  onSave() {
+  async onSave() {
+    this.errorRegistro.set(null);
+
     if (this.formRegistro.invalid) {
       this.formRegistro.markAllAsTouched();
       return;
     }
 
-    console.log(this.formRegistro.value);
+    const v = this.formRegistro.value;
+    this.enviando.set(true);
+    try {
+      const resultado = await this.auth.registrar({
+        nombre: v.inputName.trim(),
+        apellido: v.inputLastname.trim(),
+        usuario: v.inputUsername,
+        fechaNacimiento: v.inputBirthdate,
+        email: v.inputEmail,
+        password: v.inputPassword1,
+        direccion: (v.inputAddress ?? '').trim(),
+      });
 
-    this.formRegistro.reset();
+      if (resultado === 'email-existe') {
+        this.errorRegistro.set('Ya existe una cuenta con ese email.');
+        return;
+      }
+      if (resultado === 'usuario-existe') {
+        this.errorRegistro.set('Ese nombre de usuario ya está en uso.');
+        return;
+      }
+
+      this.formRegistro.reset();
+      this.router.navigate(['/login']);
+    } catch {
+      this.errorRegistro.set('No se pudo conectar con el servidor. Intenta más tarde.');
+    } finally {
+      this.enviando.set(false);
+    }
   }
-
-
-
 
 }

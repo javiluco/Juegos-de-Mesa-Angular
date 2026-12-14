@@ -74,19 +74,25 @@
                                     <div class="form-text text-danger">{{ errorDelCampo('inputPassword2') }}</div>
                                     }
                                     @if( formRegistro.errors && formRegistro.touched ){
-                                        <div class="form-text text-danger">Las contraseñas deben ser iguales</div>
+                                    <div class="form-text text-danger">Las contraseñas deben ser iguales</div>
                                     }
-                               </div>
+                                </div>
                             </div>
                             <div class="mb-3">
-                                <label for="inputAddress" class="form-label ">Dirección de  despacho
+                                <label for="inputAddress" class="form-label ">Dirección de despacho
                                     (opcional)</label>
                                 <input type="text" class="form-control" id="inputAddress" name="inputAddress"
                                     formControlName="inputAddress">
                             </div>
 
+                            @if (errorRegistro()) {
+                            <div class="alert alert-danger py-2 mt-3 mb-0" role="alert">{{ errorRegistro() }}</div>
+                            }
+
                             <div class="d-flex gap-2 justify-content-center mt-4">
-                                <button type="submit" class="btn btn-primary w-100">Enviar</button>
+                                <button type="submit" class="btn btn-primary w-100" [disabled]="enviando()">
+                                    {{ enviando() ? 'Enviando...' : 'Enviar' }}
+                                </button>
                                 <button type="reset" class="btn btn-secondary w-100" id="btnLimpiar">Limpiar</button>
                             </div>
 

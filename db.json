@@ -64,6 +64,17 @@
       "password": "Contrasena123.",
       "rol": "user",
       "direccion": "Pasaje Los Aromos 342, La Florida"
+    },
+    {
+      "nombre": "Maria",
+      "apellido": "Lobo",
+      "usuario": "marilobo",
+      "fechaNacimiento": "2005-12-05",
+      "email": "mar@gmail.com",
+      "password": "Contrasena123.",
+      "direccion": "",
+      "rol": "user",
+      "id": 7
     }
   ],
   "juegos": [
