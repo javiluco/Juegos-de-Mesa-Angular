@@ -271,6 +271,11 @@
                         <ul class="index-list">
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#inventarioService" >inventarioService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#juesgosFamiliares" >juesgosFamiliares</a>
                             </li>
                         </ul>
@@ -301,6 +306,44 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="inventarioService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>inventarioService</b></span>
+                        <a href="#inventarioService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(InventarioService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/juegos/pages/familiares/familiares.ts:19</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Servicio con los juegos del inventario.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="juesgosFamiliares"></a>
                     <span class="name">
                         <span ><b>juesgosFamiliares</b></span>
@@ -316,18 +359,18 @@
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>infoJuegosFamiliares</code>
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; this.inventarioService.juegos().filter(j &#x3D;&gt; j.categoria &#x3D;&#x3D;&#x3D; &#x27;familiares&#x27;))</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/juegos/pages/familiares/familiares.ts:48</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/juegos/pages/familiares/familiares.ts:22</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Juegos a mostrar.</p>
+                    <div class="io-description"><p>Juegos de la categoría <code>familiares</code> a mostrar.</p>
 </div>
                 </td>
             </tr>
@@ -340,40 +383,12 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, computed, inject } from &#x27;@angular/core&#x27;;
 import { RouterLink } from &#x27;@angular/router&#x27;;
-import { JuegoCard, JuegoDescriptionCard } from &#x27;../../components/juego-card/juego-card&#x27;;
+import { JuegoCard } from &#x27;../../components/juego-card/juego-card&#x27;;
+import { InventarioService } from &#x27;../../../services/inventario.service&#x27;;
 
-/** Juegos de la categoría Familiares. */
-const infoJuegosFamiliares:JuegoDescriptionCard[] &#x3D;[
-  {
-    &quot;id&quot;: 4,
-    &quot;titulo&quot;:&quot;Smart 10 - Familiar&quot;,
-    &quot;descripcion&quot;: &quot;La agilidad de Smart 10 ahora también adaptada a los miembros más jóvenes para que las partidas sean para toda la familia. Smart10 es un juego de preguntas donde los jugadores no deberán esperar demasiado su turno. Las preguntas ofrecen 10 posibles respuestas y todos los jugadores tendrán la oportunidad de contestar en cada una de las preguntas.&quot;,
-    &quot;valor&quot;: 20000,
-    &quot;descuento&quot;: 5,
-    &quot;img&quot;: &quot;/familiar/smart.png&quot;,
-    &quot;tema&quot;: &quot;familiares theme-primary&quot;
-  },
-  {
-    &quot;id&quot;: 5,
-    &quot;titulo&quot;:&quot;Got Five&quot;,
-    &quot;descripcion&quot;: &quot;¡Descifra los números ocultos antes que los demás! En Got Five!, cada jugador deberá resolver un rompecabezas lógico utilizando deducción, observación y pistas compartidas para descubrir los cinco números secretos escondidos en su soporte. El desafío está en que puedes ver las fichas de todos los demás… excepto las tuyas.&quot;,
-    &quot;valor&quot;: 30000,
-    &quot;descuento&quot;: 0,
-    &quot;img&quot;: &quot;/familiar/Got Five.png&quot;,
-    &quot;tema&quot;: &quot;familiares theme-primary&quot;
-  },
-  {
-    &quot;id&quot;: 6,
-    &quot;titulo&quot;:&quot;What Do You Meme? Edición Familiar&quot;,
-    &quot;descripcion&quot;: &quot;¡Tu juego de memes favorito ahora para toda la familia! Compite por crear el meme más divertido combinando cartas de Oración con la carta de Foto que esté en juego. Contenido: 300 cartas de Oración 65 cartas de Foto 1 Caballete&quot;,
-    &quot;valor&quot;: 10000,
-    &quot;descuento&quot;: 0,
-    &quot;img&quot;: &quot;/familiar/meme.png&quot;,
-    &quot;tema&quot;: &quot;familiares theme-primary&quot;
-  },
-];
+
 
 /**
  * @description Página de la categoría Familiares
@@ -385,9 +400,11 @@ const infoJuegosFamiliares:JuegoDescriptionCard[] &#x3D;[
   templateUrl: &#x27;./familiares.html&#x27;,
 })
 export default class Familiares {
+  /** @description Servicio con los juegos del inventario. */
+  private inventarioService &#x3D; inject(InventarioService);
 
-   /** @description Juegos a mostrar. */
-  juesgosFamiliares &#x3D; infoJuegosFamiliares;
+  /** @description Juegos de la categoría &#x60;familiares&#x60; a mostrar. */
+  juesgosFamiliares &#x3D; computed(() &#x3D;&gt; this.inventarioService.juegos().filter(j &#x3D;&gt; j.categoria &#x3D;&#x3D;&#x3D; &#x27;familiares&#x27;));
 }
 </code></pre>
     </div>
@@ -404,7 +421,7 @@ export default class Familiares {
     &lt;section class&#x3D;&quot;aparecer container py-4&quot;&gt;
         &lt;div class&#x3D;&quot;row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4&quot;&gt;
 
-            @for (familiar of juesgosFamiliares; track familiar.id) {
+               @for (familiar of juesgosFamiliares(); track familiar.id) {
                 &lt;juego-card [juego]&#x3D;&quot;familiar&quot;/&gt;
             }
           
@@ -456,7 +473,7 @@ export default class Familiares {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div>    <section class="banner" id="juegos-familiares">        <p class="path"><a routerLink="/inicio">Inicio</a> / Juegos Familiares</p>        <h1>Juegos Familiares</h1>        <p class="banner_bajada">Para jugar con toda la Familia. Apta para todas las edades.</p>    </section>    <h2 class="sc-title">CATÁLOGO</h2>    <section class="aparecer container py-4">        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">            @for (familiar of juesgosFamiliares; track familiar.id) {                <juego-card [juego]="familiar"/>            }                  </div>    </section>    <div class="paginacion" aria-label="Otras categorías">        <a routerLink="/estrategia">← Estrategia</a>        <a routerLink="/inicio" class="btn btn-primary">Volver al inicio</a>        <a routerLink="/cartas">Cartas →</a>    </div></div></div>'
+        var COMPONENT_TEMPLATE = '<div><div>    <section class="banner" id="juegos-familiares">        <p class="path"><a routerLink="/inicio">Inicio</a> / Juegos Familiares</p>        <h1>Juegos Familiares</h1>        <p class="banner_bajada">Para jugar con toda la Familia. Apta para todas las edades.</p>    </section>    <h2 class="sc-title">CATÁLOGO</h2>    <section class="aparecer container py-4">        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">               @for (familiar of juesgosFamiliares(); track familiar.id) {                <juego-card [juego]="familiar"/>            }                  </div>    </section>    <div class="paginacion" aria-label="Otras categorías">        <a routerLink="/estrategia">← Estrategia</a>        <a routerLink="/inicio" class="btn btn-primary">Volver al inicio</a>        <a routerLink="/cartas">Cartas →</a>    </div></div></div>'
     var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Carrito', 'selector': 'app-carrito'},{'name': 'Cartas', 'selector': 'app-cartas'},{'name': 'CatagoloCard', 'selector': 'catagolo-card'},{'name': 'Clientes', 'selector': 'app-clientes'},{'name': 'ClienteTable', 'selector': 'tr[cliente-table]'},{'name': 'Estrategia', 'selector': 'app-estrategia'},{'name': 'Familiares', 'selector': 'app-familiares'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Inicio', 'selector': 'app-inicio'},{'name': 'Inventario', 'selector': 'app-inventario'},{'name': 'InventarioTable', 'selector': 'tr[inventario-table]'},{'name': 'JuegoCard', 'selector': 'juego-card'},{'name': 'Login', 'selector': 'app-login'},{'name': 'Nav', 'selector': 'app-nav'},{'name': 'Party', 'selector': 'app-party'},{'name': 'Perfil', 'selector': 'app-perfil'},{'name': 'RecuperarContrasena', 'selector': 'app-recuperar-contrasena'},{'name': 'Registro', 'selector': 'app-registro'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'Familiares'};

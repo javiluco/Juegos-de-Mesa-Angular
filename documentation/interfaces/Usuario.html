@@ -128,7 +128,7 @@
 
 <div class="io-file io-file-path" data-compodoc="entity-file-path">
     <span class="icon ion-ios-document" aria-hidden="true"></span>
-    <code>src/app/services/auth-service.service.ts</code>
+    <code>src/app/models/usuario.ts</code>
 </div>
 
 <ul class="nav nav-tabs" role="tablist">
@@ -159,7 +159,8 @@
                 <h3>Description</h3>
             </p>
             <p class="comment">
-                <p>Usuario guardado en <code>localStorage</code> (clave <code>usuariosDB</code>).</p>
+                <p>Usuario que puede iniciar sesión en la aplicación.
+Un cliente es un usuario con rol <code>user</code>.</p>
 
             </p>
 
@@ -177,8 +178,29 @@
                 <td class="col-md-9">
                     <ul class="index-list">
                         <li>
+                                <a href="#apellido" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">apellido</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Optional</span>
+                                <a href="#direccion" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">direccion</span>
+                                </a>
+                        </li>
+                        <li>
                                 <a href="#email" class="reference-link ">
                                     <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">email</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#fechaNacimiento" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">fechaNacimiento</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#id" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">id</span>
                                 </a>
                         </li>
                         <li>
@@ -196,6 +218,11 @@
                                     <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">rol</span>
                                 </a>
                         </li>
+                        <li>
+                                <a href="#usuario" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">usuario</span>
+                                </a>
+                        </li>
                     </ul>
                 </td>
             </tr>
@@ -207,6 +234,89 @@
 
     <section data-compodoc="block-properties">
         <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="apellido"></a>
+                                <span class="name "><b>apellido</b>
+                                    <a href="#apellido">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>apellido:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/models/usuario.ts:12</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="direccion"></a>
+                                <span class="name "><b>direccion</b>
+                                    <a href="#direccion">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>direccion:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Optional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/models/usuario.ts:18</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
             <table class="table table-sm table-bordered">
                 <tbody>
                         <tr>
@@ -240,7 +350,85 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="7" class="link-to-prism">src/app/services/auth-service.service.ts:7</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/models/usuario.ts:15</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="fechaNacimiento"></a>
+                                <span class="name "><b>fechaNacimiento</b>
+                                    <a href="#fechaNacimiento">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>fechaNacimiento:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/models/usuario.ts:13</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="id"></a>
+                                <span class="name "><b>id</b>
+                                    <a href="#id">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>id:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/models/usuario.ts:10</a></div>
                                 </td>
                             </tr>
 
@@ -279,7 +467,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/services/auth-service.service.ts:10</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/models/usuario.ts:11</a></div>
                                 </td>
                             </tr>
 
@@ -318,7 +506,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="8" class="link-to-prism">src/app/services/auth-service.service.ts:8</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/models/usuario.ts:16</a></div>
                                 </td>
                             </tr>
 
@@ -338,7 +526,7 @@
                         </tr>
                         <tr>
                             <td class="col-md-4">
-                                <code>rol:     <code>&quot;user&quot; | &quot;admin&quot;</code>
+                                <code>rol:         <code><a href="../miscellaneous/typealiases.html#Rol" target="_self" >Rol</a></code>
 </code>
                             </td>
                         </tr>
@@ -346,7 +534,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <i>Type : </i>    <code>&quot;user&quot; | &quot;admin&quot;</code>
+                                    <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#Rol" target="_self" >Rol</a></code>
 
                                 </td>
                             </tr>
@@ -357,7 +545,46 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/services/auth-service.service.ts:9</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/models/usuario.ts:17</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="usuario"></a>
+                                <span class="name "><b>usuario</b>
+                                    <a href="#usuario">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>usuario:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/models/usuario.ts:14</a></div>
                                 </td>
                             </tr>
 
@@ -368,120 +595,30 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, signal } from &#x27;@angular/core&#x27;;
-
-/**
- * @description Usuario guardado en &#x60;localStorage&#x60; (clave &#x60;usuariosDB&#x60;).
- */
-export interface Usuario {
-  email: string;
-  password: string;
-  rol: &#x27;user&#x27; | &#x27;admin&#x27;;
-  nombre: string;
-}
-
-/**
- * @description Datos de la sesión activa, guardados en &#x60;localStorage&#x60; (clave &#x60;sesionActiva&#x60;).
- */
-export interface SesionActiva {
-  email: string;
-  nombre: string;
-  rol: &#x27;user&#x27; | &#x27;admin&#x27;;
-}
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">export type Rol &#x3D; &#x27;admin&#x27; | &#x27;user&#x27;;
 
 /**
  * @description
- * Servicio de autenticación. Guarda los usuarios y la sesión activa en
- * &#x60;localStorage&#x60; y expone la sesión como signal para que el 
- *  navbar reaccionen al login y logout.
+ * Usuario que puede iniciar sesión en la aplicación.
+ * Un cliente es un usuario con rol &#x60;user&#x60;.
  */
-@Injectable({
-  providedIn: &#x27;root&#x27;
-})
-export class AuthService {
-  /** @description Usuarios de prueba que se cargan si no existe &#x60;usuariosDB&#x60;. */
-  private readonly usuariosIniciales: Usuario[] &#x3D; [
-    { email: &#x27;admin@gmail.com&#x27;, password: &#x27;Contrasena123.&#x27;, rol: &#x27;admin&#x27;, nombre: &#x27;Administrador&#x27; },
-    { email: &#x27;user@gmail.com&#x27;, password: &#x27;Contrasena123.&#x27;, rol: &#x27;user&#x27;, nombre: &#x27;Alex Rojas&#x27; }
-  ];
+export interface Usuario {
+  id: number;
+  nombre: string;
+  apellido: string;
+  fechaNacimiento: string;
+  usuario: string;
+  email: string;
+  password: string;
+  rol: Rol;
+  direccion?: string;
+}
 
-  /** @description Sesión activa, o &#x60;null&#x60; si nadie ha iniciado sesión. */
-  sesion &#x3D; signal&lt;SesionActiva | null&gt;(this.leerSesionInicial());
+/** @description Datos de un usuario nuevo: sin &#x60;id&#x60; (lo asigna JSON Server). */
+export type NuevoUsuario &#x3D; Omit&lt;Usuario, &#x27;id&#x27;&gt;;
 
-  /** @description Carga los usuarios de prueba en &#x60;localStorage&#x60; al crear el servicio. */
-  constructor() {
-    this.inicializarDatosPredefinidos();
-  }
-
-  /**
-   * @description Comprueba si el código se ejecuta en el navegador (y no en el servidor con SSR).
-   * @returns &#x60;true&#x60; si &#x60;window&#x60; y &#x60;localStorage&#x60; están disponibles.
-   */
-  private isBrowser(): boolean {
-    return typeof window !&#x3D;&#x3D; &#x27;undefined&#x27; &amp;&amp; typeof localStorage !&#x3D;&#x3D; &#x27;undefined&#x27;;
-  }
-
-  /**
-   * @description Lee la sesión guardada en &#x60;localStorage&#x60;.
-   * @returns La sesión guardada, o &#x60;null&#x60; si no existe o se ejecuta en el servidor.
-   */
-  private leerSesionInicial(): SesionActiva | null {
-    if (!this.isBrowser()) return null;
-    const raw &#x3D; localStorage.getItem(&#x27;sesionActiva&#x27;);
-    return raw ? JSON.parse(raw) : null;
-  }
-
-  /**
- * @description Guarda los usuarios de prueba en &#x60;localStorage&#x60; si aún no existe &#x60;usuariosDB&#x60;.
- */
-  inicializarDatosPredefinidos(): void {
-    if (!this.isBrowser()) return;
-    if (!localStorage.getItem(&#x27;usuariosDB&#x27;)) {
-      localStorage.setItem(&#x27;usuariosDB&#x27;, JSON.stringify(this.usuariosIniciales));
-    }
-  }
-
-  /**
-    * @description Valida las credenciales y, si son correctas, guarda la sesión activa.
-    * @param email Correo ingresado.
-    * @param password Contraseña ingresada.
-    * @returns &#x60;true&#x60; si el login fue exitoso, &#x60;false&#x60; si las credenciales son incorrectas.
-    */
-  login(email: string, password: string): boolean {
-    if (!this.isBrowser()) return false;
-    this.inicializarDatosPredefinidos();
-
-    const usuarios: Usuario[] &#x3D; JSON.parse(localStorage.getItem(&#x27;usuariosDB&#x27;) || &#x27;[]&#x27;);
-    const encontrado &#x3D; usuarios.find(
-      u &#x3D;&gt; u.email.toLowerCase() &#x3D;&#x3D;&#x3D; email.trim().toLowerCase() &amp;&amp; u.password &#x3D;&#x3D;&#x3D; password
-    );
-
-    if (!encontrado) {
-      return false;
-    }
-
-    const nuevaSesion: SesionActiva &#x3D; {
-      email: encontrado.email,
-      nombre: encontrado.nombre,
-      rol: encontrado.rol
-    };
-
-    localStorage.setItem(&#x27;sesionActiva&#x27;, JSON.stringify(nuevaSesion));
-    this.sesion.set(nuevaSesion);
-    return true;
-  }
-
-
-  /**
-   * @description Cierra la sesión: la borra de &#x60;localStorage&#x60; y deja la signal &#x60;sesion&#x60; en &#x60;null&#x60;.
-   */
-  logout(): void {
-    if (this.isBrowser()) {
-      localStorage.removeItem(&#x27;sesionActiva&#x27;);
-    }
-    this.sesion.set(null);
-  }
-}</code></pre>
+/** @description Datos que el administrador puede editar de un cliente (no la contraseña ni el rol). */
+export type DatosCliente &#x3D; Omit&lt;Usuario, &#x27;id&#x27; | &#x27;password&#x27; | &#x27;rol&#x27;&gt;;</code></pre>
     </div>
 </div>
 

@@ -69,13 +69,16 @@ export class Nav {
     });
   });
 
-  /**
- * @description Ejecuta la acción asociada a una opción del menú.
- * @param accion Acción a ejecutar; con `logout` se cierra la sesión y se vuelve a `/inicio`.
- */
-  ejecutarAccion(accion?: string) {
+  
+/**
+   * @description Ejecuta la acción asociada a una opción del menú.
+   * @param accion Acción a ejecutar; con `logout` se cierra la sesión y se vuelve a `/inicio`.
+   * @param event Evento del clic, para evitar que `href="#"` recargue la página.
+   */
+  ejecutarAccion(accion?: string, event?: Event) {
     if (accion === 'logout') {
-      localStorage.removeItem('sesionActiva');
+      event?.preventDefault();
+      this.auth.logout();
       this.router.navigate(['/inicio']);
     }
   }

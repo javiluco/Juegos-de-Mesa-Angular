@@ -19,7 +19,8 @@
                         @for (item of navOptions(); track item.label) {
                         <li class="nav-item">
                             @if (item.accion === 'logout') {
-                            <a class="nav-link" href="#" (click)="ejecutarAccion(item.accion)">{{ item.label }}</a>
+                            <a class="nav-link" href="#" (click)="ejecutarAccion(item.accion, $event)">{{ item.label
+                                }}</a>
                             } @else {
                             <a class="nav-link" routerLinkActive="active" [routerLink]="item.route">{{ item.label }}
                                 @if (item.route === '/carrito' && carrito.cantidadTotal() > 0) {

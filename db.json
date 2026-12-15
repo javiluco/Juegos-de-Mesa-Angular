@@ -15,7 +15,7 @@
       "nombre": "Alex",
       "apellido": "Rojas",
       "fechaNacimiento": "2005-03-14",
-      "usuario": "jugador123",
+      "usuario": "jugador12345",
       "email": "user@gmail.com",
       "password": "Contrasena123.",
       "rol": "user",
@@ -64,17 +64,6 @@
       "password": "Contrasena123.",
       "rol": "user",
       "direccion": "Pasaje Los Aromos 342, La Florida"
-    },
-    {
-      "nombre": "Mari",
-      "apellido": "Lobo",
-      "usuario": "marilobo",
-      "fechaNacimiento": "2001-01-02",
-      "email": "mar@gmail.com",
-      "password": "Contrasena.",
-      "direccion": "",
-      "rol": "user",
-      "id": 7
     }
   ],
   "juegos": [
@@ -99,14 +88,14 @@
       "descripcion": "Hay una bomba llena de cables y la cuenta atrás ha empezado. ¿A quién van a llamar? A vosotros… ¡Los Caza Bombas! Sois un equipo de artificieros con los nervios de acero. Turno a turno, trataréis de descubrir qué cables tienen los demás para cortarlos de forma segura. Contáis con las mejores herramientas, que os facilitarán el trabajo, pero cada vez las misiones serán más difíciles…"
     },
     {
-      "id": 3,
       "nombre": "Criaturas De Las Sombras",
       "categoria": "estrategia",
       "precio": 35000,
       "descuento": 0,
       "stock": 0,
       "imagen": "/estrategia/criaturas.png",
-      "descripcion": "Explora un oscuro y encantado mundo y enfréntate a tus oponentes en este juego de mesa de estrategia por turnos para 2 a 4 jugadores. Durante el juego, recolectarás recursos, aprenderás nuevos hechizos, invocarás a un compañero y, si tienes suerte, evolucionarás a tu Forma Sombra. Todo en una sola misión para convertirte en el mejor Shadow Caster. ¡El último jugador en mantenerse en pie tras esta batalla supernatural gana la partida!"
+      "descripcion": "Explora un oscuro y encantado mundo y enfréntate a tus oponentes en este juego de mesa de estrategia por turnos para 2 a 4 jugadores. Durante el juego, recolectarás recursos, aprenderás nuevos hechizos, invocarás a un compañero y, si tienes suerte, evolucionarás a tu Forma Sombra. Todo en una sola misión para convertirte en el mejor Shadow Caster. ¡El último jugador en mantenerse en pie tras esta batalla supernatural gana la partida!",
+      "id": 3
     },
     {
       "id": 4,

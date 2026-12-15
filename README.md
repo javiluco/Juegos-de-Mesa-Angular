@@ -29,7 +29,7 @@ ng test --watch=false
 ## Documentación (Compodoc)
 
 ```bash
-compodoc -p tsconfig.doc.json -s
+compodoc -p tsconfig.doc.json -s -r 8083
 ```
 
-Abrir `http://localhost:8080/`.
+Abrir `http://localhost:8083/`.

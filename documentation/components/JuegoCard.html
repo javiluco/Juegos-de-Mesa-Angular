@@ -269,7 +269,68 @@
 
     <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
     <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#carrito" >carrito</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#enCarrito" >enCarrito</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#mensaje" >mensaje</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#precioConDescuento" >precioConDescuento</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#sinStockDisponible" >sinStockDisponible</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#tema" >tema</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Optional</span>
+                                <a href="#temporizador" >temporizador</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
 
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#agregarAlCarrito" >agregarAlCarrito</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
 
         <table class="table table-sm table-bordered index-table">
             <tbody>
@@ -306,7 +367,7 @@
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="../interfaces/JuegoDescriptionCard.html" target="_self" >JuegoDescriptionCard</a></code>
+                        <i>Type : </i>        <code><a href="../interfaces/Juego.html" target="_self" >Juego</a></code>
 
                     </td>
                 </tr>
@@ -333,27 +394,332 @@
 
 
 
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="agregarAlCarrito"></a>
+                    <span class="name">
+                        <span ><b>agregarAlCarrito</b></span>
+                        <a href="#agregarAlCarrito"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>agregarAlCarrito()</code>
+                </td>
+            </tr>
 
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="47"
+                                    class="link-to-prism">src/app/juegos/components/juego-card/juego-card.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Agrega el juego al carrito y muestra un mensaje al lado del botón por 1,5 segundos.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="carrito"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>carrito</b></span>
+                        <a href="#carrito"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(CarritoService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/juegos/components/juego-card/juego-card.ts:26</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Servicio del carrito de compras.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="enCarrito"></a>
+                    <span class="name">
+                        <span ><b>enCarrito</b></span>
+                        <a href="#enCarrito"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; this.carrito.items().find(i &#x3D;&gt; i.juego.id &#x3D;&#x3D;&#x3D; this.juego().id)?.cantidad ?? 0)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/juegos/components/juego-card/juego-card.ts:36</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Unidades de este juego que ya están en el carrito.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mensaje"></a>
+                    <span class="name">
+                        <span ><b>mensaje</b></span>
+                        <a href="#mensaje"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/juegos/components/juego-card/juego-card.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Mensaje tras presionar el botón (<code>null</code> si no hay mensaje).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="precioConDescuento"></a>
+                    <span class="name">
+                        <span ><b>precioConDescuento</b></span>
+                        <a href="#precioConDescuento"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; precioFinal(this.juego()))</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/juegos/components/juego-card/juego-card.ts:34</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Precio con el descuento aplicado.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sinStockDisponible"></a>
+                    <span class="name">
+                        <span ><b>sinStockDisponible</b></span>
+                        <a href="#sinStockDisponible"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; this.enCarrito() &gt;&#x3D; this.juego().stock)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/juegos/components/juego-card/juego-card.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p><code>true</code> si no se pueden agregar más unidades (sin stock o ya están todas en el carrito).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tema"></a>
+                    <span class="name">
+                        <span ><b>tema</b></span>
+                        <a href="#tema"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; TEMAS[this.juego().categoria] ?? &#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/juegos/components/juego-card/juego-card.ts:32</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Clase CSS del tema según la categoría del juego.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="temporizador"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Optional</span>
+                        <span ><b>temporizador</b></span>
+                        <a href="#temporizador"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ReturnType&lt;any&gt;</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/juegos/components/juego-card/juego-card.ts:44</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Temporizador que oculta el mensaje.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
 
 </div>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { CurrencyPipe } from &#x27;@angular/common&#x27;;
-import { Component, input } from &#x27;@angular/core&#x27;;
+import { Component, computed, inject, input, signal } from &#x27;@angular/core&#x27;;
+import { CarritoService } from &#x27;../../../services/carrito.service&#x27;;
+import { Juego, precioFinal } from &#x27;../../../models/juego&#x27;;
 
-/**
- * @description Datos de un juego para mostrarlo como tarjeta en las páginas de categoría.
- */
-export interface JuegoDescriptionCard {
-  id: number;
-  titulo: string;
-  descripcion: string;
-  valor: number;
-  descuento: number;
-  img: string;
-  tema?: string;
-}
+/** @description Clase CSS del tema de color de cada categoría. */
+const TEMAS: Record&lt;string, string&gt; &#x3D; {
+  estrategia: &#x27;estrategia theme-accent&#x27;,
+  familiares: &#x27;familiares theme-primary&#x27;,
+  cartas: &#x27;cartas theme-danger&#x27;,
+  party: &#x27;party theme-warning&#x27;,
+};
 
 /**
  * @description
@@ -366,27 +732,71 @@ export interface JuegoDescriptionCard {
   templateUrl: &#x27;./juego-card.html&#x27;,
 })
 export class JuegoCard {
+  /** @description Servicio del carrito de compras. */
+  private carrito &#x3D; inject(CarritoService);
+
   /** @description Juego que se muestra en la tarjeta (input obligatorio). */
-  juego &#x3D; input.required&lt;JuegoDescriptionCard&gt;();
+  juego &#x3D; input.required&lt;Juego&gt;();
+
+  /** @description Clase CSS del tema según la categoría del juego. */
+  tema &#x3D; computed(() &#x3D;&gt; TEMAS[this.juego().categoria] ?? &#x27;&#x27;);
+  /** @description Precio con el descuento aplicado. */
+  precioConDescuento &#x3D; computed(() &#x3D;&gt; precioFinal(this.juego()));
+  /** @description Unidades de este juego que ya están en el carrito. */
+  enCarrito &#x3D; computed(() &#x3D;&gt; this.carrito.items().find(i &#x3D;&gt; i.juego.id &#x3D;&#x3D;&#x3D; this.juego().id)?.cantidad ?? 0);
+  /** @description &#x60;true&#x60; si no se pueden agregar más unidades (sin stock o ya están todas en el carrito). */
+  sinStockDisponible &#x3D; computed(() &#x3D;&gt; this.enCarrito() &gt;&#x3D; this.juego().stock);
+
+  /** @description Mensaje tras presionar el botón (&#x60;null&#x60; si no hay mensaje). */
+  mensaje &#x3D; signal&lt;string | null&gt;(null);
+
+  /** @description Temporizador que oculta el mensaje. */
+  private temporizador?: ReturnType&lt;typeof setTimeout&gt;;
+
+  /** @description Agrega el juego al carrito y muestra un mensaje al lado del botón por 1,5 segundos. */
+  agregarAlCarrito(): void {
+    const agregado &#x3D; this.carrito.agregar(this.juego());
+    this.mensaje.set(agregado ? &#x27;¡Agregado!&#x27; : &#x27;Sin más stock&#x27;);
+    clearTimeout(this.temporizador);
+    this.temporizador &#x3D; setTimeout(() &#x3D;&gt; this.mensaje.set(null), 1500);
+  }
 }
 </code></pre>
     </div>
 
     <div class="tab-pane fade " id="templateData">
         <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;col d-flex justify-content-center h-100&quot;&gt;
-    &lt;article class&#x3D;&quot;card&quot; [class]&#x3D;&quot;juego().tema&quot;&gt;
-        &lt;img [src]&#x3D;&quot;juego().img&quot; class&#x3D;&quot;card-img-top card-img &quot; [alt]&#x3D;&quot;juego().titulo&quot;&gt;
+    &lt;article class&#x3D;&quot;card&quot; [class]&#x3D;&quot;tema()&quot;&gt;
+        &lt;img [src]&#x3D;&quot;juego().imagen&quot; class&#x3D;&quot;card-img-top card-img &quot; [alt]&#x3D;&quot;juego().nombre&quot;&gt;
         @if ( juego().descuento &gt; 0) {
             &lt;span class&#x3D;&quot;descuento&quot;&gt;-{{juego().descuento}}%&lt;/span&gt;
         }
         &lt;div class&#x3D;&quot;card-body card-body-mesure &quot;&gt;
-            &lt;h4 class&#x3D;&quot;card-title&quot;&gt;{{juego().titulo}}&lt;/h4&gt;
-            &lt;p&gt;{{juego().valor| currency:&#x27;CLP&#x27; }}&lt;/p&gt;
+            &lt;h4 class&#x3D;&quot;card-title&quot;&gt;{{juego().nombre}}&lt;/h4&gt;
+            &lt;p&gt;
+                @if (juego().descuento &gt; 0) {
+                    &lt;s class&#x3D;&quot;text-muted me-2&quot;&gt;{{ juego().precio | currency:&#x27;CLP&#x27; }}&lt;/s&gt;
+                }
+                {{ precioConDescuento() | currency:&#x27;CLP&#x27; }}
+            &lt;/p&gt;
             &lt;p class&#x3D;&quot;card-text&quot;&gt;{{juego().descripcion}}&lt;/p&gt;
-            &lt;button class&#x3D;&quot;btn btn-primary&quot; style&#x3D;&quot;margin-top: auto; align-self: flex-start;&quot;&gt;Comprar&lt;/button&gt;
+            &lt;div class&#x3D;&quot;d-flex align-items-center gap-2&quot; style&#x3D;&quot;margin-top: auto;&quot;&gt;
+                @if (juego().stock &#x3D;&#x3D;&#x3D; 0) {
+                    &lt;button class&#x3D;&quot;btn btn-secondary&quot; disabled&gt;Sin stock&lt;/button&gt;
+                } @else {
+                    &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-primary&quot; [disabled]&#x3D;&quot;sinStockDisponible()&quot;
+                        (click)&#x3D;&quot;agregarAlCarrito()&quot;&gt;
+                        Agregar al carrito
+                    &lt;/button&gt;
+                }
+                @if (mensaje()) {
+                    &lt;small class&#x3D;&quot;fw-semibold&quot; role&#x3D;&quot;status&quot;&gt;{{ mensaje() }}&lt;/small&gt;
+                }
+            &lt;/div&gt;
         &lt;/div&gt;
     &lt;/article&gt;
-&lt;/div&gt;</code></pre>
+&lt;/div&gt;
+</code></pre>
     </div>
 
     <div class="tab-pane fade " id="styleData">
@@ -421,7 +831,7 @@ export class JuegoCard {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="col d-flex justify-content-center h-100">    <article class="card" [class]="juego().tema">        <img [src]="juego().img" class="card-img-top card-img " [alt]="juego().titulo">        @if ( juego().descuento > 0) {            <span class="descuento">-{{juego().descuento}}%</span>        }        <div class="card-body card-body-mesure ">            <h4 class="card-title">{{juego().titulo}}</h4>            <p>{{juego().valor| currency:\'CLP\' }}</p>            <p class="card-text">{{juego().descripcion}}</p>            <button class="btn btn-primary" style="margin-top: auto; align-self: flex-start;">Comprar</button>        </div>    </article></div></div>'
+        var COMPONENT_TEMPLATE = '<div><div class="col d-flex justify-content-center h-100">    <article class="card" [class]="tema()">        <img [src]="juego().imagen" class="card-img-top card-img " [alt]="juego().nombre">        @if ( juego().descuento > 0) {            <span class="descuento">-{{juego().descuento}}%</span>        }        <div class="card-body card-body-mesure ">            <h4 class="card-title">{{juego().nombre}}</h4>            <p>                @if (juego().descuento > 0) {                    <s class="text-muted me-2">{{ juego().precio | currency:\'CLP\' }}</s>                }                {{ precioConDescuento() | currency:\'CLP\' }}            </p>            <p class="card-text">{{juego().descripcion}}</p>            <div class="d-flex align-items-center gap-2" style="margin-top: auto;">                @if (juego().stock === 0) {                    <button class="btn btn-secondary" disabled>Sin stock</button>                } @else {                    <button type="button" class="btn btn-primary" [disabled]="sinStockDisponible()"                        (click)="agregarAlCarrito()">                        Agregar al carrito                    </button>                }                @if (mensaje()) {                    <small class="fw-semibold" role="status">{{ mensaje() }}</small>                }            </div>        </div>    </article></div></div>'
     var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Carrito', 'selector': 'app-carrito'},{'name': 'Cartas', 'selector': 'app-cartas'},{'name': 'CatagoloCard', 'selector': 'catagolo-card'},{'name': 'Clientes', 'selector': 'app-clientes'},{'name': 'ClienteTable', 'selector': 'tr[cliente-table]'},{'name': 'Estrategia', 'selector': 'app-estrategia'},{'name': 'Familiares', 'selector': 'app-familiares'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Inicio', 'selector': 'app-inicio'},{'name': 'Inventario', 'selector': 'app-inventario'},{'name': 'InventarioTable', 'selector': 'tr[inventario-table]'},{'name': 'JuegoCard', 'selector': 'juego-card'},{'name': 'Login', 'selector': 'app-login'},{'name': 'Nav', 'selector': 'app-nav'},{'name': 'Party', 'selector': 'app-party'},{'name': 'Perfil', 'selector': 'app-perfil'},{'name': 'RecuperarContrasena', 'selector': 'app-recuperar-contrasena'},{'name': 'Registro', 'selector': 'app-registro'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'JuegoCard'};

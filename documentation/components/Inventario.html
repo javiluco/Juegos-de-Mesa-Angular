@@ -206,6 +206,8 @@ Los datos se obtienen desde InventarioService.</p>
 </div>
                         <div>        <code><a href="https://angular.dev/api/common/CurrencyPipe" target="_blank" >CurrencyPipe</a></code>
 </div>
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
                 </td>
             </tr>
 
@@ -255,6 +257,9 @@ Los datos se obtienen desde InventarioService.</p>
                                 <li>
                                             <code><a href="https://angular.dev/api/common/CurrencyPipe" target="_blank" >CurrencyPipe</a></code>
                                 </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
                         </ul>
                 </div>
             </div>
@@ -273,12 +278,42 @@ Los datos se obtienen desde InventarioService.</p>
                         <ul class="index-list">
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#categorias" >categorias</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorApi" >errorApi</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#fb" >fb</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#formJuego" >formJuego</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#guardando" >guardando</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#inventarioService" >inventarioService</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#juegoEditando" >juegoEditando</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#juegosIniciales" >juegosIniciales</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#mostrarFormulario" >mostrarFormulario</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
@@ -302,6 +337,49 @@ Los datos se obtienen desde InventarioService.</p>
             </tbody>
         </table>
 
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#campoInvalido" >campoInvalido</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#cancelar" >cancelar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#editarJuego" >editarJuego</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#eliminarJuego" >eliminarJuego</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#errorDelCampo" >errorDelCampo</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#guardar" >guardar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#nuevoJuego" >nuevoJuego</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
 
 
 
@@ -314,12 +392,642 @@ Los datos se obtienen desde InventarioService.</p>
 
 
 
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="campoInvalido"></a>
+                    <span class="name">
+                        <span ><b>campoInvalido</b></span>
+                        <a href="#campoInvalido"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>campoInvalido(campo: string | number | symbol)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="79"
+                                    class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:79</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Indica si un campo tiene errores y ya fue tocado por el usuario.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>campo</td>
+                                            <td>
+                                                        <code>string | number | symbol</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Nombre del control del formulario.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p><code>true</code> si se debe mostrar el error del campo.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancelar"></a>
+                    <span class="name">
+                        <span ><b>cancelar</b></span>
+                        <a href="#cancelar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cancelar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="127"
+                                    class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:127</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Cierra el formulario sin guardar.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editarJuego"></a>
+                    <span class="name">
+                        <span ><b>editarJuego</b></span>
+                        <a href="#editarJuego"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>editarJuego(juego: <a href="../interfaces/Juego.html" target="_self">Juego</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="111"
+                                    class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:111</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Abre el formulario con los datos de un juego para editarlo.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>juego</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Juego.html" target="_self" >Juego</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Juego a editar.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="eliminarJuego"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>eliminarJuego</b></span>
+                        <a href="#eliminarJuego"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>eliminarJuego(juego: <a href="../interfaces/Juego.html" target="_self">Juego</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="176"
+                                    class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:176</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Pide confirmación y elimina un juego del inventario.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>juego</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Juego.html" target="_self" >Juego</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Juego a eliminar.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorDelCampo"></a>
+                    <span class="name">
+                        <span ><b>errorDelCampo</b></span>
+                        <a href="#errorDelCampo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>errorDelCampo(campo: string | number | symbol)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="89"
+                                    class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:89</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Obtiene el mensaje de error a mostrar para un campo.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>campo</td>
+                                            <td>
+                                                        <code>string | number | symbol</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Nombre del control del formulario.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>string | null</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>El mensaje del primer error encontrado, o <code>null</code> si el campo es válido.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="guardar"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>guardar</b></span>
+                        <a href="#guardar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>guardar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="138"
+                                    class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:138</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Guarda el formulario: si es inválido marca los campos como tocados;
+si se está editando hace <code>PUT</code>, si no hace <code>POST</code>. Al terminar cierra el formulario.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="nuevoJuego"></a>
+                    <span class="name">
+                        <span ><b>nuevoJuego</b></span>
+                        <a href="#nuevoJuego"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>nuevoJuego()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="100"
+                                    class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:100</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Abre el formulario vacío para crear un juego nuevo.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
 
     <section data-compodoc="block-properties">
     
     <h3 id="inputs">
         Properties
     </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="categorias"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>categorias</b></span>
+                        <a href="#categorias"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;estrategia&#x27;, &#x27;familiares&#x27;, &#x27;cartas&#x27;, &#x27;party&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:40</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Categorías disponibles para un juego.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorApi"></a>
+                    <span class="name">
+                        <span ><b>errorApi</b></span>
+                        <a href="#errorApi"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:47</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Mensaje de error de la última operación con la API (<code>null</code> si no hay error).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fb"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>fb</b></span>
+                        <a href="#fb"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(FormBuilder)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:25</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Constructor de formularios reactivos.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formJuego"></a>
+                    <span class="name">
+                        <span ><b>formJuego</b></span>
+                        <a href="#formJuego"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.fb.nonNullable.group({
+    nombre: [&#x27;&#x27;, [Validators.required, Validators.maxLength(80)]],
+    categoria: [&#x27;&#x27;, Validators.required],
+    precio: [0, [Validators.required, Validators.min(0), Validators.pattern(&#x27;^[0-9]+$&#x27;)]],
+    descuento: [0, [Validators.required, Validators.min(0), Validators.max(100), Validators.pattern(&#x27;^[0-9]+$&#x27;)]],
+    stock: [0, [Validators.required, Validators.min(0), Validators.pattern(&#x27;^[0-9]+$&#x27;)]],
+    imagen: [&#x27;&#x27;],
+    descripcion: [&#x27;&#x27;],
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:64</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Formulario de juego:</p>
+<ul>
+<li><code>nombre</code>: obligatorio, máximo 80 caracteres.</li>
+<li><code>categoria</code>: obligatoria.</li>
+<li><code>precio</code>: obligatorio, número entero mayor o igual a 0.</li>
+<li><code>descuento</code>: obligatorio, número entero entre 0 y 100.</li>
+<li><code>stock</code>: obligatorio, número entero mayor o igual a 0.</li>
+<li><code>descripcion</code>: opcional, se muestra en el catálogo.</li>
+<li><code>imagen</code>: ruta opcional de la imagen.</li>
+</ul>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="guardando"></a>
+                    <span class="name">
+                        <span ><b>guardando</b></span>
+                        <a href="#guardando"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:49</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indica si hay una operación con la API en curso.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
     <table class="table table-sm table-bordered">
         <tbody>
             <tr>
@@ -345,13 +1053,50 @@ Los datos se obtienen desde InventarioService.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:21</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:23</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
                     <div class="io-description"><p>Servicio que entrega los juegos y los totales del inventario.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="juegoEditando"></a>
+                    <span class="name">
+                        <span ><b>juegoEditando</b></span>
+                        <a href="#juegoEditando"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Juego | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:45</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Juego que se está editando, o <code>null</code> si se está creando uno nuevo.</p>
 </div>
                 </td>
             </tr>
@@ -382,13 +1127,50 @@ Los datos se obtienen desde InventarioService.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:24</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:28</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
                     <div class="io-description"><p>Lista de juegos del inventario.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mostrarFormulario"></a>
+                    <span class="name">
+                        <span ><b>mostrarFormulario</b></span>
+                        <a href="#mostrarFormulario"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indica si el formulario de juego está visible.</p>
 </div>
                 </td>
             </tr>
@@ -419,7 +1201,7 @@ Los datos se obtienen desde InventarioService.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:32</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:36</a></div>
                         </td>
                     </tr>
 
@@ -456,7 +1238,7 @@ Los datos se obtienen desde InventarioService.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:26</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:30</a></div>
                         </td>
                     </tr>
 
@@ -493,7 +1275,7 @@ Los datos se obtienen desde InventarioService.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:28</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:32</a></div>
                         </td>
                     </tr>
 
@@ -530,7 +1312,7 @@ Los datos se obtienen desde InventarioService.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:30</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/admin/pages/inventario/inventario.ts:34</a></div>
                         </td>
                     </tr>
 
@@ -553,6 +1335,8 @@ Los datos se obtienen desde InventarioService.</p>
 import { InventarioTable } from &#x27;../../components/inventario-table/inventario-table&#x27;;
 import { CurrencyPipe } from &#x27;@angular/common&#x27;;
 import { InventarioService } from &#x27;../../../services/inventario.service&#x27;;
+import { FormBuilder, ReactiveFormsModule, Validators } from &#x27;@angular/forms&#x27;;
+import { Juego } from &#x27;../../../models/juego&#x27;;
 
 /**
  * @description
@@ -561,7 +1345,7 @@ import { InventarioService } from &#x27;../../../services/inventario.service&#x2
  * Los datos se obtienen desde InventarioService.
  */
 @Component({
-  imports: [InventarioTable, CurrencyPipe],
+  imports: [InventarioTable, CurrencyPipe, ReactiveFormsModule],
   selector: &#x27;app-inventario&#x27;,
   styleUrl: &#x27;./inventario.css&#x27;,
   templateUrl: &#x27;./inventario.html&#x27;,
@@ -570,6 +1354,8 @@ export default class Inventario {
 
   /** @description Servicio que entrega los juegos y los totales del inventario. */
   private inventarioService &#x3D; inject(InventarioService);
+  /** @description Constructor de formularios reactivos. */
+  private fb &#x3D; inject(FormBuilder);
 
   /** @description Lista de juegos del inventario. */
   juegosIniciales &#x3D; this.inventarioService.juegos;
@@ -581,7 +1367,158 @@ export default class Inventario {
   valorInventario &#x3D; this.inventarioService.valorInventario;
   /** @description Cantidad de juegos con stock 0. */
   sinStock &#x3D; this.inventarioService.sinStock;
+
+
+  /** @description Categorías disponibles para un juego. */
+  readonly categorias &#x3D; [&#x27;estrategia&#x27;, &#x27;familiares&#x27;, &#x27;cartas&#x27;, &#x27;party&#x27;];
+
+  /** @description Indica si el formulario de juego está visible. */
+  mostrarFormulario &#x3D; signal(false);
+  /** @description Juego que se está editando, o &#x60;null&#x60; si se está creando uno nuevo. */
+  juegoEditando &#x3D; signal&lt;Juego | null&gt;(null);
+  /** @description Mensaje de error de la última operación con la API (&#x60;null&#x60; si no hay error). */
+  errorApi &#x3D; signal&lt;string | null&gt;(null);
+  /** @description Indica si hay una operación con la API en curso. */
+  guardando &#x3D; signal(false);
+
+
+
+  /**
+   * @description
+   * Formulario de juego:
+   * - &#x60;nombre&#x60;: obligatorio, máximo 80 caracteres.
+   * - &#x60;categoria&#x60;: obligatoria.
+   * - &#x60;precio&#x60;: obligatorio, número entero mayor o igual a 0.
+   * - &#x60;descuento&#x60;: obligatorio, número entero entre 0 y 100.
+   * - &#x60;stock&#x60;: obligatorio, número entero mayor o igual a 0.
+   * - &#x60;descripcion&#x60;: opcional, se muestra en el catálogo.
+   * - &#x60;imagen&#x60;: ruta opcional de la imagen.
+   */
+  formJuego &#x3D; this.fb.nonNullable.group({
+    nombre: [&#x27;&#x27;, [Validators.required, Validators.maxLength(80)]],
+    categoria: [&#x27;&#x27;, Validators.required],
+    precio: [0, [Validators.required, Validators.min(0), Validators.pattern(&#x27;^[0-9]+$&#x27;)]],
+    descuento: [0, [Validators.required, Validators.min(0), Validators.max(100), Validators.pattern(&#x27;^[0-9]+$&#x27;)]],
+    stock: [0, [Validators.required, Validators.min(0), Validators.pattern(&#x27;^[0-9]+$&#x27;)]],
+    imagen: [&#x27;&#x27;],
+    descripcion: [&#x27;&#x27;],
+  });
+
+  /**
+   * @description Indica si un campo tiene errores y ya fue tocado por el usuario.
+   * @param campo Nombre del control del formulario.
+   * @returns &#x60;true&#x60; si se debe mostrar el error del campo.
+   */
+  campoInvalido(campo: keyof typeof this.formJuego.controls): boolean {
+    const control &#x3D; this.formJuego.controls[campo];
+    return control.invalid &amp;&amp; control.touched;
+  }
+
+  /**
+   * @description Obtiene el mensaje de error a mostrar para un campo.
+   * @param campo Nombre del control del formulario.
+   * @returns El mensaje del primer error encontrado, o &#x60;null&#x60; si el campo es válido.
+   */
+  errorDelCampo(campo: keyof typeof this.formJuego.controls): string | null {
+    const errors &#x3D; this.formJuego.controls[campo].errors;
+    if (!errors) return null;
+    if (errors[&#x27;required&#x27;]) return &#x27;Este campo es obligatorio&#x27;;
+    if (errors[&#x27;maxlength&#x27;]) return &#x60;Máximo de ${errors[&#x27;maxlength&#x27;].requiredLength} caracteres.&#x60;;
+    if (errors[&#x27;max&#x27;]) return &#x60;Máximo ${errors[&#x27;max&#x27;].max}.&#x60;;
+    if (errors[&#x27;min&#x27;] || errors[&#x27;pattern&#x27;]) return &#x27;Debe ser un número entero mayor o igual a 0.&#x27;;
+    return null;
+  }
+
+  /** @description Abre el formulario vacío para crear un juego nuevo. */
+  nuevoJuego(): void {
+    this.errorApi.set(null);
+    this.juegoEditando.set(null);
+    this.formJuego.reset();
+    this.mostrarFormulario.set(true);
+  }
+
+  /**
+   * @description Abre el formulario con los datos de un juego para editarlo.
+   * @param juego Juego a editar.
+   */
+  editarJuego(juego: Juego): void {
+    this.errorApi.set(null);
+    this.juegoEditando.set(juego);
+    this.formJuego.reset({
+      nombre: juego.nombre,
+      categoria: juego.categoria,
+      precio: juego.precio,
+      descuento: juego.descuento ?? 0,
+      stock: juego.stock,
+      imagen: juego.imagen,
+      descripcion: juego.descripcion ?? &#x27;&#x27;,
+    });
+    this.mostrarFormulario.set(true);
+  }
+
+  /** @description Cierra el formulario sin guardar. */
+  cancelar(): void {
+    this.mostrarFormulario.set(false);
+    this.juegoEditando.set(null);
+    this.formJuego.reset();
+  }
+
+  /**
+   * @description
+   * Guarda el formulario: si es inválido marca los campos como tocados;
+   * si se está editando hace &#x60;PUT&#x60;, si no hace &#x60;POST&#x60;. Al terminar cierra el formulario.
+   */
+  async guardar(): Promise&lt;void&gt; {
+    if (this.formJuego.invalid) {
+      this.formJuego.markAllAsTouched();
+      return;
+    }
+
+    const valores &#x3D; this.formJuego.getRawValue();
+    const datos &#x3D; {
+      nombre: valores.nombre.trim(),
+      categoria: valores.categoria,
+      precio: Number(valores.precio),
+      descuento: Number(valores.descuento),
+      stock: Number(valores.stock),
+      imagen: valores.imagen.trim(),
+      descripcion: valores.descripcion.trim(),
+    };
+
+    this.errorApi.set(null);
+    this.guardando.set(true);
+    try {
+      const editando &#x3D; this.juegoEditando();
+      if (editando) {
+        await this.inventarioService.editarJuego({ ...datos, id: editando.id });
+      } else {
+        await this.inventarioService.agregarJuego(datos);
+      }
+      this.cancelar();
+    } catch {
+      this.errorApi.set(&#x27;No se pudo guardar el juego.&#x27;);
+    } finally {
+      this.guardando.set(false);
+    }
+  }
+
+  /**
+   * @description Pide confirmación y elimina un juego del inventario.
+   * @param juego Juego a eliminar.
+   */
+  async eliminarJuego(juego: Juego): Promise&lt;void&gt; {
+    if (!confirm(&#x60;¿Eliminar &quot;${juego.nombre}&quot; del inventario?&#x60;)) return;
+
+    this.errorApi.set(null);
+    try {
+      await this.inventarioService.eliminarJuego(juego.id);
+      if (this.juegoEditando()?.id &#x3D;&#x3D;&#x3D; juego.id) this.cancelar();
+    } catch {
+      this.errorApi.set(&#x27;No se pudo eliminar el juego.&#x27;);
+    }
+  }
 }
+
 </code></pre>
     </div>
 
@@ -599,7 +1536,7 @@ export default class Inventario {
                                     &lt;h5 class&#x3D;&quot;mb-0 fw-bold&quot;&gt;Inventario de Juegos&lt;/h5&gt;
                                 &lt;/div&gt;
                                 &lt;div class&#x3D;&quot;col-auto&quot;&gt;
-                                    &lt;button class&#x3D;&quot;btn btn-primary btn-sm px-4&quot;&gt;Nuevo Juego&lt;/button&gt;
+                                    &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-primary btn-sm px-4&quot; (click)&#x3D;&quot;nuevoJuego()&quot;&gt;Nuevo Juego&lt;/button&gt;
                                 &lt;/div&gt;
                             &lt;/div&gt;
                         &lt;/div&gt;
@@ -624,6 +1561,83 @@ export default class Inventario {
                         &lt;/div&gt;
                     &lt;/div&gt;
                 &lt;/div&gt;
+
+                @if (errorApi()) {
+                &lt;div class&#x3D;&quot;alert alert-danger py-2 mb-2&quot; role&#x3D;&quot;alert&quot;&gt;{{ errorApi() }}&lt;/div&gt;
+                }
+
+                &lt;!-- formulario agregar / editar juego --&gt;
+                @if (mostrarFormulario()) {
+                &lt;div class&#x3D;&quot;card mt-2 p-2&quot;&gt;
+                    &lt;div class&#x3D;&quot;card-body&quot;&gt;
+                        &lt;h5 class&#x3D;&quot;fw-bold mb-3&quot;&gt;
+                            {{ juegoEditando() ? &#x27;Editar juego #&#x27; + juegoEditando()!.id : &#x27;Nuevo juego&#x27; }}
+                        &lt;/h5&gt;
+                        &lt;form novalidate [formGroup]&#x3D;&quot;formJuego&quot; (ngSubmit)&#x3D;&quot;guardar()&quot;&gt;
+                            &lt;div class&#x3D;&quot;row g-2&quot;&gt;
+                                &lt;div class&#x3D;&quot;col-md-6 mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;inputNombre&quot; class&#x3D;&quot;form-label&quot;&gt;Nombre&lt;/label&gt;
+                                    &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control&quot; id&#x3D;&quot;inputNombre&quot; formControlName&#x3D;&quot;nombre&quot;&gt;
+                                    @if (campoInvalido(&#x27;nombre&#x27;)) {
+                                    &lt;div class&#x3D;&quot;form-text text-danger&quot;&gt;{{ errorDelCampo(&#x27;nombre&#x27;) }}&lt;/div&gt;
+                                    }
+                                &lt;/div&gt;
+                                &lt;div class&#x3D;&quot;col-md-6 mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;inputCategoria&quot; class&#x3D;&quot;form-label&quot;&gt;Categoría&lt;/label&gt;
+                                    &lt;select class&#x3D;&quot;form-select&quot; id&#x3D;&quot;inputCategoria&quot; formControlName&#x3D;&quot;categoria&quot;&gt;
+                                        &lt;option value&#x3D;&quot;&quot; disabled&gt;Selecciona una categoría&lt;/option&gt;
+                                        @for (categoria of categorias; track categoria) {
+                                        &lt;option [value]&#x3D;&quot;categoria&quot;&gt;{{ categoria }}&lt;/option&gt;
+                                        }
+                                    &lt;/select&gt;
+                                    @if (campoInvalido(&#x27;categoria&#x27;)) {
+                                    &lt;div class&#x3D;&quot;form-text text-danger&quot;&gt;{{ errorDelCampo(&#x27;categoria&#x27;) }}&lt;/div&gt;
+                                    }
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+                            &lt;div class&#x3D;&quot;row g-2&quot;&gt;
+                                &lt;div class&#x3D;&quot;col-md-3 mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;inputPrecio&quot; class&#x3D;&quot;form-label&quot;&gt;Precio (CLP)&lt;/label&gt;
+                                    &lt;input type&#x3D;&quot;number&quot; min&#x3D;&quot;0&quot; step&#x3D;&quot;1&quot; class&#x3D;&quot;form-control&quot; id&#x3D;&quot;inputPrecio&quot; formControlName&#x3D;&quot;precio&quot;&gt;
+                                    @if (campoInvalido(&#x27;precio&#x27;)) {
+                                    &lt;div class&#x3D;&quot;form-text text-danger&quot;&gt;{{ errorDelCampo(&#x27;precio&#x27;) }}&lt;/div&gt;
+                                    }
+                                &lt;/div&gt;
+                                &lt;div class&#x3D;&quot;col-md-2 mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;inputDescuento&quot; class&#x3D;&quot;form-label&quot;&gt;Descuento (%)&lt;/label&gt;
+                                    &lt;input type&#x3D;&quot;number&quot; min&#x3D;&quot;0&quot; max&#x3D;&quot;100&quot; step&#x3D;&quot;1&quot; class&#x3D;&quot;form-control&quot; id&#x3D;&quot;inputDescuento&quot; formControlName&#x3D;&quot;descuento&quot;&gt;
+                                    @if (campoInvalido(&#x27;descuento&#x27;)) {
+                                    &lt;div class&#x3D;&quot;form-text text-danger&quot;&gt;{{ errorDelCampo(&#x27;descuento&#x27;) }}&lt;/div&gt;
+                                    }
+                                &lt;/div&gt;
+                                &lt;div class&#x3D;&quot;col-md-2 mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;inputStock&quot; class&#x3D;&quot;form-label&quot;&gt;Stock&lt;/label&gt;
+                                    &lt;input type&#x3D;&quot;number&quot; min&#x3D;&quot;0&quot; step&#x3D;&quot;1&quot; class&#x3D;&quot;form-control&quot; id&#x3D;&quot;inputStock&quot; formControlName&#x3D;&quot;stock&quot;&gt;
+                                    @if (campoInvalido(&#x27;stock&#x27;)) {
+                                    &lt;div class&#x3D;&quot;form-text text-danger&quot;&gt;{{ errorDelCampo(&#x27;stock&#x27;) }}&lt;/div&gt;
+                                    }
+                                &lt;/div&gt;
+                                &lt;div class&#x3D;&quot;col-md-5 mb-3&quot;&gt;
+                                    &lt;label for&#x3D;&quot;inputImagen&quot; class&#x3D;&quot;form-label&quot;&gt;Imagen (ruta, opcional)&lt;/label&gt;
+                                    &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control&quot; id&#x3D;&quot;inputImagen&quot; formControlName&#x3D;&quot;imagen&quot;
+                                        placeholder&#x3D;&quot;/estrategia/mi-juego.png&quot;&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+                            &lt;div class&#x3D;&quot;mb-3&quot;&gt;
+                                &lt;label for&#x3D;&quot;inputDescripcion&quot; class&#x3D;&quot;form-label&quot;&gt;Descripción (opcional)&lt;/label&gt;
+                                &lt;textarea class&#x3D;&quot;form-control&quot; id&#x3D;&quot;inputDescripcion&quot; rows&#x3D;&quot;3&quot; formControlName&#x3D;&quot;descripcion&quot;&gt;&lt;/textarea&gt;
+                            &lt;/div&gt;
+                            &lt;div class&#x3D;&quot;d-flex gap-2 justify-content-end&quot;&gt;
+                                &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-outline-secondary btn-sm px-4&quot; (click)&#x3D;&quot;cancelar()&quot;&gt;Cancelar&lt;/button&gt;
+                                &lt;button type&#x3D;&quot;submit&quot; class&#x3D;&quot;btn btn-primary btn-sm px-4&quot; [disabled]&#x3D;&quot;guardando()&quot;&gt;
+                                    {{ guardando() ? &#x27;Guardando...&#x27; : &#x27;Guardar&#x27; }}
+                                &lt;/button&gt;
+                            &lt;/div&gt;
+                        &lt;/form&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                }
+
                 &lt;!-- inventario--&gt;
                 &lt;div class&#x3D;&quot;card mt-2 p-2&quot;&gt;
                     &lt;div class&#x3D;&quot;card-body &quot;&gt;
@@ -649,7 +1663,7 @@ export default class Inventario {
                                     &lt;/thead&gt;
                                     &lt;tbody class&#x3D;&quot;table-group-divider&quot; id&#x3D;&quot;tablaJuegos&quot;&gt;
                                         @for (juego of juegosIniciales(); track juego.id) {
-                                            &lt;tr inventario-table [juego]&#x3D;&quot;juego&quot;&gt;&lt;/tr&gt;
+                                            &lt;tr inventario-table [juego]&#x3D;&quot;juego&quot; (editar)&#x3D;&quot;editarJuego($event)&quot; (eliminar)&#x3D;&quot;eliminarJuego($event)&quot;&gt;&lt;/tr&gt;
                                         }
 
                                     &lt;/tbody&gt;
@@ -763,7 +1777,7 @@ export default class Inventario {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="bg-color">    <div class="container">        <div class="row align-items-center justify-content-center">            <div class="col-12 mt-4">                <div class="card mb-2 p-2">                    <div class="card-body text-center">                        <div class="container px-0">                            <div class="row align-items-center justify-content-between mb-2">                                <div class="col-auto">                                    <h5 class="mb-0 fw-bold">Inventario de Juegos</h5>                                </div>                                <div class="col-auto">                                    <button class="btn btn-primary btn-sm px-4">Nuevo Juego</button>                                </div>                            </div>                        </div>                        <div class="inventario-resumen">                            <div>                                <span class="resumen-num " id="stateJuegos">{{ totalJuegos() }}</span>                                <span class="resumen-txt">Juegos</span>                            </div>                            <div>                                <span class="resumen-num " id="stateUnidades">{{ totalUnidades() }}</span>                                <span class="resumen-txt">Unidades en stock</span>                            </div>                            <div>                                <span class="resumen-num " id="stateValor">{{ valorInventario() | currency:\'CLP\' }}</span>                                <span class="resumen-txt">Valor del inventario</span>                            </div>                            <div>                                <span class="resumen-num " id="stateSinStock">{{ sinStock() }}</span>                                <span class="resumen-txt">Sin stock</span>                            </div>                        </div>                    </div>                </div>                <!-- inventario-->                <div class="card mt-2 p-2">                    <div class="card-body ">                        <div class="row g-2 align-items-center justify-content-center">                            <div class="row align-items-center justify-content-center mb-2">                                <div class="col-auto">                                    <h5 class="mb-0 fw-bold">HISTORIAL DE COMPRAS</h5>                                </div>                            </div>                            <div class="table-responsive">                                <table class="table align-middle inventario-tabla">                                    <thead>                                        <tr>                                            <th scope="col">#</th>                                            <th scope="col">Juego</th>                                            <th scope="col">Categoria</th>                                            <th scope="col">Valor</th>                                            <th scope="col">Stock</th>                                            <th scope="col"></th>                                        </tr>                                    </thead>                                    <tbody class="table-group-divider" id="tablaJuegos">                                        @for (juego of juegosIniciales(); track juego.id) {                                            <tr inventario-table [juego]="juego"></tr>                                        }                                    </tbody>                                </table>                            </div>                        </div>                    </div>                </div>            </div>        </div>    </div></div></div>'
+        var COMPONENT_TEMPLATE = '<div><div class="bg-color">    <div class="container">        <div class="row align-items-center justify-content-center">            <div class="col-12 mt-4">                <div class="card mb-2 p-2">                    <div class="card-body text-center">                        <div class="container px-0">                            <div class="row align-items-center justify-content-between mb-2">                                <div class="col-auto">                                    <h5 class="mb-0 fw-bold">Inventario de Juegos</h5>                                </div>                                <div class="col-auto">                                    <button type="button" class="btn btn-primary btn-sm px-4" (click)="nuevoJuego()">Nuevo Juego</button>                                </div>                            </div>                        </div>                        <div class="inventario-resumen">                            <div>                                <span class="resumen-num " id="stateJuegos">{{ totalJuegos() }}</span>                                <span class="resumen-txt">Juegos</span>                            </div>                            <div>                                <span class="resumen-num " id="stateUnidades">{{ totalUnidades() }}</span>                                <span class="resumen-txt">Unidades en stock</span>                            </div>                            <div>                                <span class="resumen-num " id="stateValor">{{ valorInventario() | currency:\'CLP\' }}</span>                                <span class="resumen-txt">Valor del inventario</span>                            </div>                            <div>                                <span class="resumen-num " id="stateSinStock">{{ sinStock() }}</span>                                <span class="resumen-txt">Sin stock</span>                            </div>                        </div>                    </div>                </div>                @if (errorApi()) {                <div class="alert alert-danger py-2 mb-2" role="alert">{{ errorApi() }}</div>                }                <!-- formulario agregar / editar juego -->                @if (mostrarFormulario()) {                <div class="card mt-2 p-2">                    <div class="card-body">                        <h5 class="fw-bold mb-3">                            {{ juegoEditando() ? \'Editar juego #\' + juegoEditando()!.id : \'Nuevo juego\' }}                        </h5>                        <form novalidate [formGroup]="formJuego" (ngSubmit)="guardar()">                            <div class="row g-2">                                <div class="col-md-6 mb-3">                                    <label for="inputNombre" class="form-label">Nombre</label>                                    <input type="text" class="form-control" id="inputNombre" formControlName="nombre">                                    @if (campoInvalido(\'nombre\')) {                                    <div class="form-text text-danger">{{ errorDelCampo(\'nombre\') }}</div>                                    }                                </div>                                <div class="col-md-6 mb-3">                                    <label for="inputCategoria" class="form-label">Categoría</label>                                    <select class="form-select" id="inputCategoria" formControlName="categoria">                                        <option value="" disabled>Selecciona una categoría</option>                                        @for (categoria of categorias; track categoria) {                                        <option [value]="categoria">{{ categoria }}</option>                                        }                                    </select>                                    @if (campoInvalido(\'categoria\')) {                                    <div class="form-text text-danger">{{ errorDelCampo(\'categoria\') }}</div>                                    }                                </div>                            </div>                            <div class="row g-2">                                <div class="col-md-3 mb-3">                                    <label for="inputPrecio" class="form-label">Precio (CLP)</label>                                    <input type="number" min="0" step="1" class="form-control" id="inputPrecio" formControlName="precio">                                    @if (campoInvalido(\'precio\')) {                                    <div class="form-text text-danger">{{ errorDelCampo(\'precio\') }}</div>                                    }                                </div>                                <div class="col-md-2 mb-3">                                    <label for="inputDescuento" class="form-label">Descuento (%)</label>                                    <input type="number" min="0" max="100" step="1" class="form-control" id="inputDescuento" formControlName="descuento">                                    @if (campoInvalido(\'descuento\')) {                                    <div class="form-text text-danger">{{ errorDelCampo(\'descuento\') }}</div>                                    }                                </div>                                <div class="col-md-2 mb-3">                                    <label for="inputStock" class="form-label">Stock</label>                                    <input type="number" min="0" step="1" class="form-control" id="inputStock" formControlName="stock">                                    @if (campoInvalido(\'stock\')) {                                    <div class="form-text text-danger">{{ errorDelCampo(\'stock\') }}</div>                                    }                                </div>                                <div class="col-md-5 mb-3">                                    <label for="inputImagen" class="form-label">Imagen (ruta, opcional)</label>                                    <input type="text" class="form-control" id="inputImagen" formControlName="imagen"                                        placeholder="/estrategia/mi-juego.png">                                </div>                            </div>                            <div class="mb-3">                                <label for="inputDescripcion" class="form-label">Descripción (opcional)</label>                                <textarea class="form-control" id="inputDescripcion" rows="3" formControlName="descripcion"></textarea>                            </div>                            <div class="d-flex gap-2 justify-content-end">                                <button type="button" class="btn btn-outline-secondary btn-sm px-4" (click)="cancelar()">Cancelar</button>                                <button type="submit" class="btn btn-primary btn-sm px-4" [disabled]="guardando()">                                    {{ guardando() ? \'Guardando...\' : \'Guardar\' }}                                </button>                            </div>                        </form>                    </div>                </div>                }                <!-- inventario-->                <div class="card mt-2 p-2">                    <div class="card-body ">                        <div class="row g-2 align-items-center justify-content-center">                            <div class="row align-items-center justify-content-center mb-2">                                <div class="col-auto">                                    <h5 class="mb-0 fw-bold">HISTORIAL DE COMPRAS</h5>                                </div>                            </div>                            <div class="table-responsive">                                <table class="table align-middle inventario-tabla">                                    <thead>                                        <tr>                                            <th scope="col">#</th>                                            <th scope="col">Juego</th>                                            <th scope="col">Categoria</th>                                            <th scope="col">Valor</th>                                            <th scope="col">Stock</th>                                            <th scope="col"></th>                                        </tr>                                    </thead>                                    <tbody class="table-group-divider" id="tablaJuegos">                                        @for (juego of juegosIniciales(); track juego.id) {                                            <tr inventario-table [juego]="juego" (editar)="editarJuego($event)" (eliminar)="eliminarJuego($event)"></tr>                                        }                                    </tbody>                                </table>                            </div>                        </div>                    </div>                </div>            </div>        </div>    </div></div></div>'
     var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Carrito', 'selector': 'app-carrito'},{'name': 'Cartas', 'selector': 'app-cartas'},{'name': 'CatagoloCard', 'selector': 'catagolo-card'},{'name': 'Clientes', 'selector': 'app-clientes'},{'name': 'ClienteTable', 'selector': 'tr[cliente-table]'},{'name': 'Estrategia', 'selector': 'app-estrategia'},{'name': 'Familiares', 'selector': 'app-familiares'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Inicio', 'selector': 'app-inicio'},{'name': 'Inventario', 'selector': 'app-inventario'},{'name': 'InventarioTable', 'selector': 'tr[inventario-table]'},{'name': 'JuegoCard', 'selector': 'juego-card'},{'name': 'Login', 'selector': 'app-login'},{'name': 'Nav', 'selector': 'app-nav'},{'name': 'Party', 'selector': 'app-party'},{'name': 'Perfil', 'selector': 'app-perfil'},{'name': 'RecuperarContrasena', 'selector': 'app-recuperar-contrasena'},{'name': 'Registro', 'selector': 'app-registro'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'Inventario'};

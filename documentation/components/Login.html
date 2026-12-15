@@ -321,6 +321,7 @@ autentica con  AuthService y redirige según el rol:
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
                                 <a href="#onSave" >onSave</a>
                             </li>
                         </ul>
@@ -501,6 +502,7 @@ autentica con  AuthService y redirige según el rol:
                 <td class="col-md-4">
                     <a name="onSave"></a>
                     <span class="name">
+                            <span class="modifier">Async</span>
                         <span ><b>onSave</b></span>
                         <a href="#onSave"><span class="icon ion-ios-link"></span></a>
                     </span>
@@ -508,7 +510,8 @@ autentica con  AuthService y redirige según el rol:
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>onSave()</code>
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onSave()</code>
                 </td>
             </tr>
 
@@ -529,7 +532,7 @@ limpia el formulario y redirige según el rol.</p>
 </div>
 
                         <div class="io-description">
-                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
 
                         </div>
                 </td>
@@ -869,7 +872,7 @@ export default class Login {
  * si las credenciales son incorrectas muestra &#x60;errorLogin&#x60;; si son correctas
  * limpia el formulario y redirige según el rol.
  */
-  onSave() {
+  async onSave() {
     this.errorLogin.set(null);
 
     if (this.formLogin.invalid) {
@@ -878,7 +881,13 @@ export default class Login {
     }
 
     const { inputEmail, inputPassword } &#x3D; this.formLogin.value;
-    const loginExitoso &#x3D; this.auth.login(inputEmail, inputPassword);
+     let loginExitoso: boolean;
+    try {
+      loginExitoso &#x3D; await this.auth.login(inputEmail, inputPassword);
+    } catch {
+      this.errorLogin.set(&#x27;No se pudo conectar con el servidor. Intenta más tarde.&#x27;);
+      return;
+    }
 
     if (!loginExitoso) {
       this.errorLogin.set(&#x27;Correo o contraseña incorrectos.&#x27;);

@@ -139,6 +139,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                     <a href="injectables/AuthService.html" data-type="entity-link" >AuthService</a>
                                 </li>
                                 <li class="link">
+                                    <a href="injectables/CarritoService.html" data-type="entity-link" >CarritoService</a>
+                                </li>
+                                <li class="link">
                                     <a href="injectables/ClientesService.html" data-type="entity-link" >ClientesService</a>
                                 </li>
                                 <li class="link">
@@ -158,13 +161,10 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/Categoria.html" data-type="entity-link" >Categoria</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/Cliente.html" data-type="entity-link" >Cliente</a>
+                                <a href="interfaces/ItemCarrito.html" data-type="entity-link" >ItemCarrito</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/Juego.html" data-type="entity-link" >Juego</a>
-                            </li>
-                            <li class="link">
-                                <a href="interfaces/JuegoDescriptionCard.html" data-type="entity-link" >JuegoDescriptionCard</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/NavOption.html" data-type="entity-link" >NavOption</a>
@@ -198,6 +198,12 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                             <span class="icon ion-ios-arrow-down"></span>
                         </div>
                         <ul class="links collapse " ${ isNormalMode ? 'id="miscellaneous-links"' : 'id="xs-miscellaneous-links"' }>
+                            <li class="link">
+                                <a href="miscellaneous/functions.html" data-type="entity-link">Functions</a>
+                            </li>
+                            <li class="link">
+                                <a href="miscellaneous/typealiases.html" data-type="entity-link">Type aliases</a>
+                            </li>
                             <li class="link">
                                 <a href="miscellaneous/variables.html" data-type="entity-link">Variables</a>
                             </li>

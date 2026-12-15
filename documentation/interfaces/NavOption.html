@@ -248,7 +248,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/juegos/components/nav/nav.ts:12</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/juegos/components/nav/nav.ts:13</a></div>
                                 </td>
                             </tr>
 
@@ -287,7 +287,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/juegos/components/nav/nav.ts:9</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/juegos/components/nav/nav.ts:10</a></div>
                                 </td>
                             </tr>
 
@@ -331,7 +331,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/juegos/components/nav/nav.ts:11</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/juegos/components/nav/nav.ts:12</a></div>
                                 </td>
                             </tr>
 
@@ -375,7 +375,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/juegos/components/nav/nav.ts:10</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/juegos/components/nav/nav.ts:11</a></div>
                                 </td>
                             </tr>
 
@@ -389,6 +389,7 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, afterNextRender, computed, inject } from &#x27;@angular/core&#x27;;
 import { Router, RouterLink, RouterLinkActive } from &#x27;@angular/router&#x27;;
 import { AuthService } from &#x27;../../../services/auth-service.service&#x27;;
+import { CarritoService } from &#x27;../../../services/carrito.service&#x27;;
 
 /**
  * @description Opción del menú de navegación.
@@ -416,6 +417,8 @@ export class Nav {
   private auth &#x3D; inject(AuthService);
   /** @description Router para navegar al cerrar sesión. */
   private router &#x3D; inject(Router);
+  /** @description Servicio del carrito (para mostrar cuántos productos tiene). */
+  carrito &#x3D; inject(CarritoService);
 
   /** @description Todas las opciones posibles del menú, con el rol que puede verlas. */
   allNavOptions: NavOption[] &#x3D; [
@@ -454,13 +457,16 @@ export class Nav {
     });
   });
 
-  /**
- * @description Ejecuta la acción asociada a una opción del menú.
- * @param accion Acción a ejecutar; con &#x60;logout&#x60; se cierra la sesión y se vuelve a &#x60;/inicio&#x60;.
- */
-  ejecutarAccion(accion?: string) {
+  
+/**
+   * @description Ejecuta la acción asociada a una opción del menú.
+   * @param accion Acción a ejecutar; con &#x60;logout&#x60; se cierra la sesión y se vuelve a &#x60;/inicio&#x60;.
+   * @param event Evento del clic, para evitar que &#x60;href&#x3D;&quot;#&quot;&#x60; recargue la página.
+   */
+  ejecutarAccion(accion?: string, event?: Event) {
     if (accion &#x3D;&#x3D;&#x3D; &#x27;logout&#x27;) {
-      localStorage.removeItem(&#x27;sesionActiva&#x27;);
+      event?.preventDefault();
+      this.auth.logout();
       this.router.navigate([&#x27;/inicio&#x27;]);
     }
   }

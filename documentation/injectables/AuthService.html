@@ -152,9 +152,10 @@
                 <h3>Description</h3>
             </p>
             <p class="comment">
-                <p>Servicio de autenticación. Guarda los usuarios y la sesión activa en
-<code>localStorage</code> y expone la sesión como signal para que el
- navbar reaccionen al login y logout.</p>
+                <p>Servicio de autenticación. Registra clientes y valida las credenciales contra
+JSON Server (<code>/usuarios</code>), guarda la sesión activa en <code>localStorage</code> y la
+expone como signal para que los componentes
+reaccionen al login y logout.</p>
 
             </p>
 
@@ -187,13 +188,19 @@
                         <ul class="index-list">
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#http" >http</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#sesion" >sesion</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                     <span class="modifier">Readonly</span>
-                                <a href="#usuariosIniciales" >usuariosIniciales</a>
+                                <a href="#url" >url</a>
                             </li>
                         </ul>
                     </td>
@@ -211,10 +218,6 @@
                         <ul class="index-list">
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
-                                <a href="#inicializarDatosPredefinidos" >inicializarDatosPredefinidos</a>
-                            </li>
-                            <li>
-                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
                                 <a href="#isBrowser" >isBrowser</a>
                             </li>
@@ -225,11 +228,22 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
                                 <a href="#login" >login</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#logout" >logout</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#obtenerUsuarioActual" >obtenerUsuarioActual</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#registrar" >registrar</a>
                             </li>
                         </ul>
                     </td>
@@ -243,75 +257,12 @@
 
 </section>
 
-            <section data-compodoc="block-constructor">
-    <h3 id="constructor">Constructor</h3>
-        <table class="table table-sm table-bordered">
-            <tbody>
-                <tr>
-                    <td class="col-md-4">
-<code>constructor()</code>
-                    </td>
-                </tr>
-                        <tr>
-                            <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/services/auth-service.service.ts:39</a></div>
-                            </td>
-                        </tr>
-
-                <tr>
-                    <td class="col-md-4">
-                            <div class="io-description"><p>Carga los usuarios de prueba en <code>localStorage</code> al crear el servicio.</p>
-</div>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-</section>
 
             <section data-compodoc="block-methods">
     
     <h3 id="methods">
         Methods
     </h3>
-    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="inicializarDatosPredefinidos"></a>
-                    <span class="name">
-                        <span ><b>inicializarDatosPredefinidos</b></span>
-                        <a href="#inicializarDatosPredefinidos"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-4">
-<code>inicializarDatosPredefinidos()</code>
-                </td>
-            </tr>
-
-
-                    <tr>
-                        <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="67"
-                                    class="link-to-prism">src/app/services/auth-service.service.ts:67</a></div>
-                        </td>
-                    </tr>
-
-
-            <tr>
-                <td class="col-md-4">
-                        <div class="io-description"><p>Guarda los usuarios de prueba en <code>localStorage</code> si aún no existe <code>usuariosDB</code>.</p>
-</div>
-
-                        <div class="io-description">
-                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
-
-                        </div>
-                </td>
-            </tr>
-        </tbody>
-    </table>
     <table class="table table-sm table-bordered">
         <tbody>
             <tr>
@@ -334,8 +285,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="50"
-                                    class="link-to-prism">src/app/services/auth-service.service.ts:50</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="41"
+                                    class="link-to-prism">src/app/services/auth-service.service.ts:41</a></div>
                         </td>
                     </tr>
 
@@ -379,8 +330,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="58"
-                                    class="link-to-prism">src/app/services/auth-service.service.ts:58</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="49"
+                                    class="link-to-prism">src/app/services/auth-service.service.ts:49</a></div>
                         </td>
                     </tr>
 
@@ -408,6 +359,7 @@
                 <td class="col-md-4">
                     <a name="login"></a>
                     <span class="name">
+                            <span class="modifier">Async</span>
                         <span ><b>login</b></span>
                         <a href="#login"><span class="icon ion-ios-link"></span></a>
                     </span>
@@ -415,22 +367,24 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>login(email: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, password: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>login(email: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, password: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="80"
-                                    class="link-to-prism">src/app/services/auth-service.service.ts:80</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="63"
+                                    class="link-to-prism">src/app/services/auth-service.service.ts:63</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Valida las credenciales y, si son correctas, guarda la sesión activa.</p>
+                        <div class="io-description"><p>Busca el usuario por email en JSON Server, valida la contraseña
+y, si es correcta, guarda la sesión activa.</p>
 </div>
 
                             <div class="io-description">
@@ -482,12 +436,19 @@
                                 </table>
                             </div>
                         <div class="io-description">
-                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                            <b>Returns : </b>    <code>Promise&lt;boolean&gt;</code>
 
                         </div>
                             <div class="io-description">
                                 <p><code>true</code> si el login fue exitoso, <code>false</code> si las credenciales son incorrectas.</p>
 
+                            </div>
+                            <div class="io-description">
+                                <b>Throws :</b>
+                                <ul>
+                                        <li><p>Si no se puede conectar con JSON Server.</p>
+</li>
+                                </ul>
                             </div>
                 </td>
             </tr>
@@ -513,8 +474,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="108"
-                                    class="link-to-prism">src/app/services/auth-service.service.ts:108</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="139"
+                                    class="link-to-prism">src/app/services/auth-service.service.ts:139</a></div>
                         </td>
                     </tr>
 
@@ -532,6 +493,144 @@
             </tr>
         </tbody>
     </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="obtenerUsuarioActual"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>obtenerUsuarioActual</b></span>
+                        <a href="#obtenerUsuarioActual"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>obtenerUsuarioActual()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="94"
+                                    class="link-to-prism">src/app/services/auth-service.service.ts:94</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Obtiene desde JSON Server los datos completos del usuario logeado
+(<code>GET /usuarios/:id</code>).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Usuario.html" target="_self" >Promise&lt;Usuario | null&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>El usuario logeado, o <code>null</code> si no hay sesión o ya no existe.</p>
+
+                            </div>
+                            <div class="io-description">
+                                <b>Throws :</b>
+                                <ul>
+                                        <li><p>Si no se puede conectar con JSON Server.</p>
+</li>
+                                </ul>
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="registrar"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>registrar</b></span>
+                        <a href="#registrar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>registrar(datos: <a href="../interfaces/Usuario.html" target="_self">Omit&lt;NuevoUsuario, &quot;rol&quot;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="120"
+                                    class="link-to-prism">src/app/services/auth-service.service.ts:120</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Registra un cliente nuevo (<code>POST /usuarios</code> con rol <code>user</code>),
+comprobando antes que el email y el nombre de usuario no estén en uso.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>datos</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Usuario.html" target="_self" >Omit&lt;NuevoUsuario, &quot;rol&quot;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Datos del formulario de registro.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;&quot;ok&quot; | &quot;email-existe&quot; | &quot;usuario-existe&quot;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p><code>&#39;ok&#39;</code> si se creó, <code>&#39;email-existe&#39;</code> o <code>&#39;usuario-existe&#39;</code> si ya están en uso.</p>
+
+                            </div>
+                            <div class="io-description">
+                                <b>Throws :</b>
+                                <ul>
+                                        <li><p>Si no se puede conectar con JSON Server.</p>
+</li>
+                                </ul>
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
 </section>
 
             <section data-compodoc="block-properties">
@@ -539,6 +638,45 @@
     <h3 id="inputs">
         Properties
     </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="http"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>http</b></span>
+                        <a href="#http"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(HttpClient)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/services/auth-service.service.ts:30</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Cliente HTTP para consumir JSON Server.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
     <table class="table table-sm table-bordered">
         <tbody>
             <tr>
@@ -563,7 +701,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/services/auth-service.service.ts:39</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/services/auth-service.service.ts:35</a></div>
                         </td>
                     </tr>
 
@@ -580,38 +718,35 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="usuariosIniciales"></a>
+                    <a name="url"></a>
                     <span class="name">
                             <span class="modifier">Private</span>
                             <span class="modifier">Readonly</span>
-                        <span ><b>usuariosIniciales</b></span>
-                        <a href="#usuariosIniciales"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>url</b></span>
+                        <a href="#url"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="../interfaces/Usuario.html" target="_self" >Usuario[]</a></code>
+                        <i>Type : </i>    <code>unknown</code>
 
                     </td>
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>[
-    { email: &#x27;admin@gmail.com&#x27;, password: &#x27;Contrasena123.&#x27;, rol: &#x27;admin&#x27;, nombre: &#x27;Administrador&#x27; },
-    { email: &#x27;user@gmail.com&#x27;, password: &#x27;Contrasena123.&#x27;, rol: &#x27;user&#x27;, nombre: &#x27;Alex Rojas&#x27; }
-  ]</code>
+                        <i>Default value : </i><code>&#x60;${API_URL}/usuarios&#x60;</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/services/auth-service.service.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/services/auth-service.service.ts:32</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Usuarios de prueba que se cargan si no existe <code>usuariosDB</code>.</p>
+                    <div class="io-description"><p>URL del recurso <code>usuarios</code> en JSON Server.</p>
 </div>
                 </td>
             </tr>
@@ -624,22 +759,18 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, signal } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { inject, Injectable, signal } from &#x27;@angular/core&#x27;;
+import { HttpClient, HttpErrorResponse } from &#x27;@angular/common/http&#x27;;
+import { firstValueFrom } from &#x27;rxjs&#x27;;
+import { NuevoUsuario, Usuario } from &#x27;../models/usuario&#x27;;
+import { API_URL } from &#x27;./api.config&#x27;;
 
-/**
- * @description Usuario guardado en &#x60;localStorage&#x60; (clave &#x60;usuariosDB&#x60;).
- */
-export interface Usuario {
-  email: string;
-  password: string;
-  rol: &#x27;user&#x27; | &#x27;admin&#x27;;
-  nombre: string;
-}
 
 /**
  * @description Datos de la sesión activa, guardados en &#x60;localStorage&#x60; (clave &#x60;sesionActiva&#x60;).
  */
 export interface SesionActiva {
+  id?: number;
   email: string;
   nombre: string;
   rol: &#x27;user&#x27; | &#x27;admin&#x27;;
@@ -647,27 +778,22 @@ export interface SesionActiva {
 
 /**
  * @description
- * Servicio de autenticación. Guarda los usuarios y la sesión activa en
- * &#x60;localStorage&#x60; y expone la sesión como signal para que el 
- *  navbar reaccionen al login y logout.
+ * Servicio de autenticación. Registra clientes y valida las credenciales contra
+ * JSON Server (&#x60;/usuarios&#x60;), guarda la sesión activa en &#x60;localStorage&#x60; y la
+ * expone como signal para que los componentes 
+ * reaccionen al login y logout.
  */
 @Injectable({
   providedIn: &#x27;root&#x27;
 })
 export class AuthService {
-  /** @description Usuarios de prueba que se cargan si no existe &#x60;usuariosDB&#x60;. */
-  private readonly usuariosIniciales: Usuario[] &#x3D; [
-    { email: &#x27;admin@gmail.com&#x27;, password: &#x27;Contrasena123.&#x27;, rol: &#x27;admin&#x27;, nombre: &#x27;Administrador&#x27; },
-    { email: &#x27;user@gmail.com&#x27;, password: &#x27;Contrasena123.&#x27;, rol: &#x27;user&#x27;, nombre: &#x27;Alex Rojas&#x27; }
-  ];
+  /** @description Cliente HTTP para consumir JSON Server. */
+  private readonly http &#x3D; inject(HttpClient);
+  /** @description URL del recurso &#x60;usuarios&#x60; en JSON Server. */
+  private readonly url &#x3D; &#x60;${API_URL}/usuarios&#x60;;
 
   /** @description Sesión activa, o &#x60;null&#x60; si nadie ha iniciado sesión. */
   sesion &#x3D; signal&lt;SesionActiva | null&gt;(this.leerSesionInicial());
-
-  /** @description Carga los usuarios de prueba en &#x60;localStorage&#x60; al crear el servicio. */
-  constructor() {
-    this.inicializarDatosPredefinidos();
-  }
 
   /**
    * @description Comprueba si el código se ejecuta en el navegador (y no en el servidor con SSR).
@@ -688,35 +814,27 @@ export class AuthService {
   }
 
   /**
- * @description Guarda los usuarios de prueba en &#x60;localStorage&#x60; si aún no existe &#x60;usuariosDB&#x60;.
- */
-  inicializarDatosPredefinidos(): void {
-    if (!this.isBrowser()) return;
-    if (!localStorage.getItem(&#x27;usuariosDB&#x27;)) {
-      localStorage.setItem(&#x27;usuariosDB&#x27;, JSON.stringify(this.usuariosIniciales));
-    }
-  }
-
-  /**
-    * @description Valida las credenciales y, si son correctas, guarda la sesión activa.
-    * @param email Correo ingresado.
-    * @param password Contraseña ingresada.
-    * @returns &#x60;true&#x60; si el login fue exitoso, &#x60;false&#x60; si las credenciales son incorrectas.
-    */
-  login(email: string, password: string): boolean {
+   * @description Busca el usuario por email en JSON Server, valida la contraseña
+   * y, si es correcta, guarda la sesión activa.
+   * @param email Correo ingresado.
+   * @param password Contraseña ingresada.
+   * @returns &#x60;true&#x60; si el login fue exitoso, &#x60;false&#x60; si las credenciales son incorrectas.
+   * @throws Si no se puede conectar con JSON Server.
+   */
+  async login(email: string, password: string): Promise&lt;boolean&gt; {
     if (!this.isBrowser()) return false;
-    this.inicializarDatosPredefinidos();
 
-    const usuarios: Usuario[] &#x3D; JSON.parse(localStorage.getItem(&#x27;usuariosDB&#x27;) || &#x27;[]&#x27;);
-    const encontrado &#x3D; usuarios.find(
-      u &#x3D;&gt; u.email.toLowerCase() &#x3D;&#x3D;&#x3D; email.trim().toLowerCase() &amp;&amp; u.password &#x3D;&#x3D;&#x3D; password
+    const usuarios &#x3D; await firstValueFrom(
+      this.http.get&lt;Usuario[]&gt;(this.url, { params: { email: email.trim().toLowerCase() } })
     );
+    const encontrado &#x3D; usuarios.find(u &#x3D;&gt; u.password &#x3D;&#x3D;&#x3D; password);
 
     if (!encontrado) {
       return false;
     }
 
     const nuevaSesion: SesionActiva &#x3D; {
+      id: encontrado.id,
       email: encontrado.email,
       nombre: encontrado.nombre,
       rol: encontrado.rol
@@ -727,6 +845,54 @@ export class AuthService {
     return true;
   }
 
+
+  /**
+   * @description Obtiene desde JSON Server los datos completos del usuario logeado
+   * (&#x60;GET /usuarios/:id&#x60;).
+   * @returns El usuario logeado, o &#x60;null&#x60; si no hay sesión o ya no existe.
+   * @throws Si no se puede conectar con JSON Server.
+   */
+  async obtenerUsuarioActual(): Promise&lt;Usuario | null&gt; {
+    const sesion &#x3D; this.sesion();
+    if (!sesion) return null;
+
+    if (sesion.id !&#x3D; null) {
+      try {
+        return await firstValueFrom(this.http.get&lt;Usuario&gt;(&#x60;${this.url}/${sesion.id}&#x60;));
+      } catch (err) {
+        if (err instanceof HttpErrorResponse &amp;&amp; err.status &#x3D;&#x3D;&#x3D; 404) return null;
+        throw err;
+      }
+    }
+
+    const usuarios &#x3D; await firstValueFrom(
+      this.http.get&lt;Usuario[]&gt;(this.url, { params: { email: sesion.email } })
+    );
+    return usuarios[0] ?? null;
+  }
+
+  /**
+   * @description Registra un cliente nuevo (&#x60;POST /usuarios&#x60; con rol &#x60;user&#x60;),
+   * comprobando antes que el email y el nombre de usuario no estén en uso.
+   * @param datos Datos del formulario de registro.
+   * @returns &#x60;&#x27;ok&#x27;&#x60; si se creó, &#x60;&#x27;email-existe&#x27;&#x60; o &#x60;&#x27;usuario-existe&#x27;&#x60; si ya están en uso.
+   * @throws Si no se puede conectar con JSON Server.
+   */
+  async registrar(datos: Omit&lt;NuevoUsuario, &#x27;rol&#x27;&gt;): Promise&lt;&#x27;ok&#x27; | &#x27;email-existe&#x27; | &#x27;usuario-existe&#x27;&gt; {
+    const email &#x3D; datos.email.trim().toLowerCase();
+    const usuario &#x3D; datos.usuario.trim();
+
+    const [mismoEmail, mismoUsuario] &#x3D; await Promise.all([
+      firstValueFrom(this.http.get&lt;Usuario[]&gt;(this.url, { params: { email } })),
+      firstValueFrom(this.http.get&lt;Usuario[]&gt;(this.url, { params: { usuario } })),
+    ]);
+    if (mismoEmail.length) return &#x27;email-existe&#x27;;
+    if (mismoUsuario.length) return &#x27;usuario-existe&#x27;;
+
+    const nuevo: NuevoUsuario &#x3D; { ...datos, email, usuario, rol: &#x27;user&#x27; };
+    await firstValueFrom(this.http.post&lt;Usuario&gt;(this.url, nuevo));
+    return &#x27;ok&#x27;;
+  }
 
   /**
    * @description Cierra la sesión: la borra de &#x60;localStorage&#x60; y deja la signal &#x60;sesion&#x60; en &#x60;null&#x60;.
