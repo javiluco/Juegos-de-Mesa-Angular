@@ -1,5 +1,4 @@
-import { JsonPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
@@ -17,6 +16,8 @@ import { RouterLink } from '@angular/router';
 export default class RecuperarContrasena {
   /** @description Expresión regular que debe cumplir el email. */
   emailPattern = '^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$';
+  /** @description Email al que se "envió" el correo, o `null` si aún no se envía. */
+  emailEnviado = signal<string | null>(null);
   /** @description Constructor de formularios reactivos. */
   fb = inject(FormBuilder);
   /** @description Formulario con el email (obligatorio y con formato válido). */
@@ -60,16 +61,16 @@ export default class RecuperarContrasena {
   /**
    * @description
    * Envía el formulario. Si es inválido marca los campos como tocados;
-   * si es válido muestra los datos en consola y limpia el formulario.
+   * si es válido muestra un mensaje de confirmación al usuario y limpia el formulario.
    */
   onSave() {
     if (this.formRecuperarPassword.invalid) {
+      this.emailEnviado.set(null);
       this.formRecuperarPassword.markAllAsTouched();
       return;
     }
 
-    console.log(this.formRecuperarPassword.value);
-
+    this.emailEnviado.set(this.formRecuperarPassword.value.inputEmail);
     this.formRecuperarPassword.reset();
   }
 }
