@@ -64,6 +64,17 @@
       "password": "Contrasena123.",
       "rol": "user",
       "direccion": "Pasaje Los Aromos 342, La Florida"
+    },
+    {
+      "nombre": "mariel",
+      "apellido": "peña",
+      "usuario": "maripe",
+      "fechaNacimiento": "2013-10-04",
+      "email": "mariel@gmail.com",
+      "password": "Contrasena123.",
+      "direccion": "",
+      "rol": "user",
+      "id": 7
     }
   ],
   "juegos": [

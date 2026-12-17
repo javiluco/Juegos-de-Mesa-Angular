@@ -1,7 +1,50 @@
 import { Component, inject, signal } from '@angular/core';
-import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth-service.service';
+
+
+/**
+ * @description Validador: la contraseña debe tener al menos una letra mayúscula.
+ * @param control Control con la contraseña.
+ * @returns `{ sinMayuscula: true }` si no tiene mayúsculas, o `null` si es válida.
+ */
+function tieneMayuscula(control: AbstractControl): ValidationErrors | null {
+  const valor: string = control.value ?? '';
+  if (!valor) return null;
+  return /[A-ZÑ]/.test(valor) ? null : { sinMayuscula: true };
+}
+
+/**
+ * @description Validador: la contraseña debe tener al menos un número.
+ * @param control Control con la contraseña.
+ * @returns `{ sinNumero: true }` si no tiene números, o `null` si es válida.
+ */
+function tieneNumero(control: AbstractControl): ValidationErrors | null {
+  const valor: string = control.value ?? '';
+  if (!valor) return null;
+  return /\d/.test(valor) ? null : { sinNumero: true };
+}
+
+/**
+ * @description Validador que exige una edad mínima a partir de la fecha de nacimiento.
+ * @param minima Edad mínima en años.
+ * @returns Validador que retorna `{ edadMinima: { requerida } }` si no se cumple, o `null` si es válida.
+ */
+function edadMinima(minima: number): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const valor: string = control.value;
+    if (!valor) return null;
+
+    const [anio, mes, dia] = valor.split('-').map(Number);
+    const hoy = new Date();
+    let edad = hoy.getFullYear() - anio;
+    const cumpleEsteAnio = hoy.getMonth() + 1 > mes || (hoy.getMonth() + 1 === mes && hoy.getDate() >= dia);
+    if (!cumpleEsteAnio) edad--;
+
+    return edad >= minima ? null : { edadMinima: { requerida: minima } };
+  };
+}
 
 /**
  * @description
@@ -34,16 +77,17 @@ export default class Registro {
   /**
    * @description
    * Formulario de registro. Nombre, apellido, usuario, fecha de nacimiento
-   * y email son obligatorios; las contraseñas deben tener entre 6 y 18
-   * caracteres y ser iguales. La dirección es opcional.
+   * y email son obligatorios; el usuario debe tener al menos 13 años.
+   * Las contraseñas deben tener entre 6 y 18, al menos una
+   * mayúscula y un número, y ser iguales. La dirección es opcional.
    */
   formRegistro: FormGroup = this.fb.group({
     inputName: ['', Validators.required, []],
     inputLastname: ['', Validators.required],
     inputUsername: ['', Validators.required],
-    inputBirthdate: ['', Validators.required],
+    inputBirthdate: ['', [Validators.required, edadMinima(13)]],
     inputEmail: ['', [Validators.required, Validators.pattern(this.emailPattern)]],
-    inputPassword1: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(18)]],
+    inputPassword1: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(18), tieneMayuscula, tieneNumero]],
     inputPassword2: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(18)]],
     inputAddress: ['']
   }, {
@@ -96,6 +140,15 @@ export default class Registro {
 
         case 'maxlength':
           return `Máximo de ${errors['maxlength'].requiredLength} caracteres.`
+
+        case 'sinMayuscula':
+          return 'Debe tener al menos una letra mayúscula.';
+
+        case 'sinNumero':
+          return 'Debe tener al menos un número.';
+
+        case 'edadMinima':
+          return `Debes tener al menos ${errors['edadMinima'].requerida} años para registrarte.`;
 
         case 'pattern':
           if (errors['pattern'].requiredPattern === this.emailPattern) {
