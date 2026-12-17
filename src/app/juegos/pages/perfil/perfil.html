@@ -26,58 +26,73 @@
                                     <h5 class="mb-0 fw-bold">MIS DATOS</h5>
                                 </div>
                                 <div class="col-auto">
-                                    <button class="btn btn-primary btn-sm px-4">Editar</button>
+                                    @if (!editando()) {
+                                    <button type="button" class="btn btn-primary btn-sm px-4"
+                                        (click)="activarEdicion()">Editar</button>
+                                    }
                                 </div>
                             </div>
                         </div>
 
-                        <form id="formEditarPerfil" novalidate>
+                        @if (mensajeExito()) {
+                        <div class="alert alert-success py-2 mb-2" role="alert">{{ mensajeExito() }}</div>
+                        }
+                        @if (errorApi()) {
+                        <div class="alert alert-danger py-2 mb-2" role="alert">{{ errorApi() }}</div>
+                        }
+
+                        <form id="formEditarPerfil" [formGroup]="formPerfil" (ngSubmit)="guardar()" novalidate>
                             <div class="row g-2">
                                 <div class="col-md mb-3">
                                     <label for="inputName" class="form-label">Nombre</label>
-                                    <input type="text" class="form-control" id="inputName" name="inputName" required
-                                        [value]="u.nombre">
-                                    <div class="invalid-feedback">Este campo es obligatorio.</div>
+                                    <input type="text" class="form-control" id="inputName" formControlName="nombre"
+                                        [class.is-invalid]="campoInvalido('nombre')">
+                                    <div class="invalid-feedback">{{ errorDelCampo('nombre') }}</div>
                                 </div>
                                 <div class="col-md mb-3">
                                     <label for="inputLastname" class="form-label">Apellido</label>
-                                    <input type="text" class="form-control" id="inputLastname" name="inputLastname"
-                                        [value]="u.apellido" required>
-                                    <div class="invalid-feedback">Este campo es obligatorio.</div>
+                                    <input type="text" class="form-control" id="inputLastname"
+                                        formControlName="apellido" [class.is-invalid]="campoInvalido('apellido')">
+                                    <div class="invalid-feedback">{{ errorDelCampo('apellido') }}</div>
                                 </div>
                             </div>
 
                             <div class="row g-2">
                                 <div class="mb-3 col-md">
                                     <label for="inputUsername" class="form-label ">Nombre de usuario</label>
-                                    <input type="text" class="form-control" id="inputUsername" name="inputUsername"
-                                        [value]="u.usuario" required>
-                                    <div class="invalid-feedback">Este campo es obligatorio.</div>
+                                    <input type="text" class="form-control" id="inputUsername" formControlName="usuario"
+                                        [class.is-invalid]="campoInvalido('usuario')">
+                                    <div class="invalid-feedback">{{ errorDelCampo('usuario') }}</div>
                                 </div>
                                 <div class="mb-3 col-md">
                                     <label for="inputBirthdate" class="form-label ">Fecha de nacimiento</label>
-                                    <input type="date" class="form-control" id="inputBirthdate" [value]="u.fechaNacimiento"
-                                        name="inputBirthdate" required>
-                                    <div class="invalid-feedback">Este campo es obligatorio.</div>
+                                    <input type="date" class="form-control" id="inputBirthdate"
+                                        formControlName="fechaNacimiento"
+                                        [class.is-invalid]="campoInvalido('fechaNacimiento')">
+                                    <div class="invalid-feedback">{{ errorDelCampo('fechaNacimiento') }}</div>
                                 </div>
                             </div>
                             <div class="mb-3">
                                 <label for="inputEmail" class="form-label ">Email</label>
-                                <input type="email" class="form-control" id="inputEmail" name="inputEmail"
-                                    [value]="u.email" required>
-                                <div class="invalid-feedback">Ingresa un email válido.</div>
+                                <input type="email" class="form-control" id="inputEmail" formControlName="email"
+                                    [class.is-invalid]="campoInvalido('email')">
+                                <div class="invalid-feedback">{{ errorDelCampo('email') }}</div>
                             </div>
                             <div class="mb-3">
                                 <label for="inputAddress" class="form-label ">Dirección de despacho
                                     (opcional)</label>
-                                <input type="text" class="form-control" id="inputAddress" name="inputAddress"
-                                    [value]="u.direccion ?? ''">
+                                <input type="text" class="form-control" id="inputAddress" formControlName="direccion">
                             </div>
 
+                            @if (editando()) {
                             <div class="d-flex gap-2 justify-content-center mt-4">
-                                <button type="submit" class="btn btn-primary w-100">Guardar Cambios</button>
-                                <button type="reset" class="btn btn-secondary w-100" id="btnLimpiar">Cancelar</button>
+                                <button type="submit" class="btn btn-primary w-100" [disabled]="guardando()">
+                                    {{ guardando() ? 'Guardando...' : 'Guardar Cambios' }}
+                                </button>
+                                <button type="button" class="btn btn-secondary w-100" id="btnLimpiar"
+                                    (click)="cancelarEdicion()" [disabled]="guardando()">Cancelar</button>
                             </div>
+                            }
 
                         </form>
                     </div>

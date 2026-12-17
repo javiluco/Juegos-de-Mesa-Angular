@@ -1,7 +1,7 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { NuevoUsuario, Usuario } from '../models/usuario';
+import { NuevoUsuario, Usuario, DatosCliente } from '../models/usuario';
 import { API_URL } from './api.config';
 
 
@@ -131,6 +131,38 @@ export class AuthService {
     const nuevo: NuevoUsuario = { ...datos, email, usuario, rol: 'user' };
     await firstValueFrom(this.http.post<Usuario>(this.url, nuevo));
     return 'ok';
+  }
+
+  /**
+   * @description Actualiza los datos del usuario logeado (`PATCH /usuarios/:id`),
+   * @param id Identificador del usuario logeado.
+   * @param datos Datos editados del perfil.
+   * @returns El usuario actualizado, o `'email-existe'` / `'usuario-existe'` si ya están en uso.
+   * @throws Si no se puede conectar con JSON Server.
+   */
+  async actualizarPerfil(id: number, datos: DatosCliente): Promise<Usuario | 'email-existe' | 'usuario-existe'> {
+    const [mismoEmail, mismoUsuario] = await Promise.all([
+      firstValueFrom(this.http.get<Usuario[]>(this.url, { params: { email: datos.email } })),
+      firstValueFrom(this.http.get<Usuario[]>(this.url, { params: { usuario: datos.usuario } })),
+    ]);
+
+    if (mismoEmail.some(u => u.id != id)) return 'email-existe';
+    if (mismoUsuario.some(u => u.id != id)) return 'usuario-existe';
+
+    const actualizado = await firstValueFrom(this.http.patch<Usuario>(`${this.url}/${id}`, datos));
+
+    const sesion = this.sesion();
+    if (sesion) {
+      const nuevaSesion: SesionActiva = {
+        ...sesion,
+        id: actualizado.id,
+        nombre: actualizado.nombre,
+        email: actualizado.email,
+      };
+      if (this.isBrowser()) localStorage.setItem('sesionActiva', JSON.stringify(nuevaSesion));
+      this.sesion.set(nuevaSesion);
+    }
+    return actualizado;
   }
 
   /**
